@@ -1,0 +1,50 @@
+# Evara UI
+
+> Modular, accessible, high-performance design system & component library for React, Vue, Nuxt, Svelte, and Web Components. Headless core, tokenized styling, SSR-ready.
+
+Publishable packages: `@bleckwolf25/core`, `@bleckwolf25/react`, `@bleckwolf25/vue`, `@bleckwolf25/svelte`, `@bleckwolf25/nuxt`, `@bleckwolf25/styles`, `@bleckwolf25/unplugin`.
+
+Install pattern: `bun add @bleckwolf25/<framework> @bleckwolf25/styles`, then `import '@bleckwolf25/styles/dist/index.css'`.
+
+## Guides
+
+- [Introduction & Setup](https://evara-ui.vercel.app/guide/getting-started): install and first render for every framework
+- [Svelte Integration](https://evara-ui.vercel.app/guide/svelte): headless props API for Svelte 4/5
+- [Plug & Play Zero-Import](https://evara-ui.vercel.app/guide/zero-import): unplugin on-demand usage without imports
+- [Web Components](https://evara-ui.vercel.app/guide/web-components): framework-agnostic custom elements
+- [Theming & Customization](https://evara-ui.vercel.app/guide/theming): design tokens and CSS variables
+- [Theme Provider & Tokens](https://evara-ui.vercel.app/guide/theme): ThemeProvider, useTheme, dynamic token overrides
+- [Form & Validation System](https://evara-ui.vercel.app/guide/components/form): headless Form/FormField compound components with schema validation
+- [For AI Agents](https://evara-ui.vercel.app/guide/ai): package selection rules and code-generation guidelines
+
+## Components
+
+- [Button](https://evara-ui.vercel.app/components/button): polymorphic action button with variants, sizes, loading state
+- [Button Group](https://evara-ui.vercel.app/components/button-group): grouped segmented buttons
+- [Input](https://evara-ui.vercel.app/components/input): text input
+- [Checkbox](https://evara-ui.vercel.app/components/checkbox): checkbox control
+- [Radio](https://evara-ui.vercel.app/components/radio): radio control
+- [Form](https://evara-ui.vercel.app/components/form): form container
+- [Field](https://evara-ui.vercel.app/components/field): labeled field wrapper
+- [Field Group](https://evara-ui.vercel.app/components/field-group): grouped fields
+- [Input Group](https://evara-ui.vercel.app/components/input-group): input with prefix/suffix
+- [Input OTP](https://evara-ui.vercel.app/components/input-otp): one-time-code input
+- [Card](https://evara-ui.vercel.app/components/card): content container
+- [Separator](https://evara-ui.vercel.app/components/separator): visual divider
+- [Avatar](https://evara-ui.vercel.app/components/avatar): user image with fallback
+- [Badge](https://evara-ui.vercel.app/components/badge): status label
+- [Alert](https://evara-ui.vercel.app/components/alert): inline callout
+- [Progress Bar](https://evara-ui.vercel.app/components/progress-bar): determinate progress
+- [Skeleton](https://evara-ui.vercel.app/components/skeleton): loading placeholder
+- [Spinner](https://evara-ui.vercel.app/components/spinner): indeterminate loading indicator
+- [Breadcrumb](https://evara-ui.vercel.app/components/breadcrumb): navigation trail
+- [Pagination](https://evara-ui.vercel.app/components/pagination): page navigation
+- [Dialog](https://evara-ui.vercel.app/components/dialog): modal dialog
+- [Alert Dialog](https://evara-ui.vercel.app/components/alert-dialog): confirmation modal
+- [Popover](https://evara-ui.vercel.app/components/popover): anchored floating panel
+- [Select](https://evara-ui.vercel.app/components/select): listbox selection
+- [Date Picker & Calendar](https://evara-ui.vercel.app/components/calendar): date selection calendar
+- [Context Menu](https://evara-ui.vercel.app/components/context-menu): right-click menu
+- [Carousel](https://evara-ui.vercel.app/components/carousel): scrollable slides
+- [Resizable](https://evara-ui.vercel.app/components/resizable): draggable resize panels
+- [Slider](https://evara-ui.vercel.app/components/slider): range selection

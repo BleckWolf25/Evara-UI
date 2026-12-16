@@ -20,4 +20,6 @@ features:
     details: Complete semantic color, typography, spacing, and dark mode themes in `@bleckwolf25/styles`.
   - title: ⚡ Nuxt 3 & React SSR Ready
     details: First-class Server Side Rendering support with zero hydration mismatch and auto-imports.
+  - title: 🤖 AI-Ready Docs
+    details: llms.txt index and agent guidelines so coding assistants generate correct Evara code on the first try.
 ---

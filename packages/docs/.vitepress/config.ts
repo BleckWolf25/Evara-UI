@@ -24,6 +24,10 @@ export default defineConfig({
   title: 'Evara UI',
   description: 'Modular, accessible, high-performance design system & component library for React, Vue, Nuxt, Svelte, and Web Components.',
 
+  // ---------- GLOBAL BEHAVIOR
+  lastUpdated: true,
+  cleanUrls: true,
+
   // ---------- THEME CONFIGURATION
   themeConfig: {
     logo: '/logo.svg',
@@ -33,7 +37,17 @@ export default defineConfig({
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'Components', link: '/components/button' },
       { text: 'Theming', link: '/guide/theming' },
+      { text: 'For AI Agents', link: '/guide/ai' },
     ],
+    // ---------- LOCAL SEARCH
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: { buttonText: 'Search docs', buttonAriaLabel: 'Search documentation' },
+        },
+      },
+    },
     // ---------- SIDEBAR MENU STRUCTURE
     sidebar: {
       '/guide/': [
@@ -43,9 +57,20 @@ export default defineConfig({
             { text: 'Introduction & Setup', link: '/guide/getting-started' },
             { text: 'Svelte Integration', link: '/guide/svelte' },
             { text: 'Plug & Play Zero-Import', link: '/guide/zero-import' },
-            { text: 'Theming & Customization', link: '/guide/theming' },
             { text: 'Web Components', link: '/guide/web-components' },
           ],
+        },
+        {
+          text: 'Core Concepts',
+          items: [
+            { text: 'Theming & Customization', link: '/guide/theming' },
+            { text: 'Theme Provider & Tokens', link: '/guide/theme' },
+            { text: 'Form & Validation System', link: '/guide/components/form' },
+          ],
+        },
+        {
+          text: 'AI & Automation',
+          items: [{ text: 'For AI Agents', link: '/guide/ai' }],
         },
       ],
       '/components/': [
@@ -106,8 +131,7 @@ export default defineConfig({
           text: 'Complex Controls',
           items: [
             { text: 'Select', link: '/components/select' },
-            { text: 'Date Picker', link: '/components/calendar' },
-            { text: 'Calendar', link: '/components/calendar' },
+            { text: 'Date Picker & Calendar', link: '/components/calendar' },
             { text: 'Context Menu', link: '/components/context-menu' },
             { text: 'Carousel', link: '/components/carousel' },
             { text: 'Resizable', link: '/components/resizable' },
