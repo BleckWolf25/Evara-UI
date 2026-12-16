@@ -34,7 +34,6 @@
 *.otf binary
 
 # Package manager lock files
-pnpm-lock.yaml binary
 yarn.lock binary
 package-lock.json binary
 

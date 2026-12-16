@@ -9,7 +9,7 @@ You must have these installed before starting:
 ### Required Versions
 
 - **Node.js**: >= 22.0.0 (verify with `node --version`)
-- **pnpm**: >= 10.0.0 (verify with `pnpm --version`)
+- **Bun**: >= 1.3.0 (verify with `bun --version`)
 - **Git**: Latest stable version
 
 ### Install Node.js
@@ -24,15 +24,15 @@ brew install node@22
 
 ```bash
 sudo apt-get install nodejs npm
-# Then upgrade to pnpm
-npm install -g pnpm@10
+# Then upgrade to bun
+npm install -g bun
 ```
 
 **Windows** (using Chocolatey):
 
 ```powershell
 choco install nodejs
-npm install -g pnpm@10
+npm install -g bun
 ```
 
 Or [download directly](https://nodejs.org).
@@ -41,7 +41,7 @@ Or [download directly](https://nodejs.org).
 
 ```bash
 node --version    # Should be >= 22.0.0
-pnpm --version    # Should be >= 10.0.0
+bun --version    # Should be >= 10.0.0
 ```
 
 ## Initial Setup
@@ -56,27 +56,27 @@ cd Evara-UI
 ### 2. Install Dependencies
 
 ```bash
-pnpm install
+bun install
 ```
 
-This installs dependencies for all packages in the monorepo using pnpm workspaces.
+This installs dependencies for all packages in the monorepo using bun workspaces.
 
 **What happens:**
 
 - Downloads all npm packages
 - Creates symlinks between local packages (e.g., `@evara/core` → `packages/core`)
-- Generates a single `pnpm-lock.yaml` for reproducible installs
+- Generates a single `bun.lock` for reproducible installs
 
 ### 3. Verify Installation
 
 ```bash
-pnpm build
+bun build
 ```
 
 Should complete without errors. If it fails:
 
-- Check Node/pnpm versions
-- Delete `node_modules` and retry: `rm -rf node_modules && pnpm install`
+- Check Node/bun versions
+- Delete `node_modules` and retry: `rm -rf node_modules && bun install`
 
 ## Directory Structure
 
@@ -96,7 +96,7 @@ Evara-UI/
 │   └── nuxt-demo/         # Nuxt demo application
 ├── scripts/               # Build & utility scripts
 ├── turbo.json             # Turborepo configuration
-├── pnpm-workspace.yaml    # pnpm workspace configuration
+├── package.json workspaces    # bun workspace configuration
 ├── package.json           # Root package configuration
 └── [config files]         # ESLint, Prettier, Vitest, TypeScript
 
@@ -108,85 +108,85 @@ Evara-UI/
 
 ```bash
 # Start all dev servers in parallel
-pnpm dev
+bun dev
 
 # Start dev server for specific package
-pnpm --filter=@evara/vue dev
-pnpm --filter=vue-demo dev
+bun run --filter=@evara/vue dev
+bun run --filter=vue-demo dev
 
 # Example: Work on Vue components
-pnpm --filter=@evara/vue dev &   # Terminal 1: Component development
-pnpm --filter=vue-demo dev       # Terminal 2: Test with demo app
+bun run --filter=@evara/vue dev &   # Terminal 1: Component development
+bun run --filter=vue-demo dev       # Terminal 2: Test with demo app
 ```
 
 ### Building
 
 ```bash
 # Build all packages
-pnpm build
+bun build
 
 # Build specific package
-pnpm --filter=@evara/vue build
+bun run --filter=@evara/vue build
 
 # Clean build (remove dist and rebuild)
-pnpm clean && pnpm build
+bun clean && bun build
 ```
 
 ### Testing
 
 ```bash
 # Run all tests
-pnpm test
+bun test
 
 # Run tests in watch mode
-pnpm test --watch
+bun test --watch
 
 # Run tests for specific package
-pnpm --filter=@evara/vue test
+bun run --filter=@evara/vue test
 
 # Run tests with coverage
-pnpm test --coverage
+bun test --coverage
 
 # Run Vitest UI dashboard
-pnpm test --ui
+bun test --ui
 ```
 
 ### Code Quality
 
 ```bash
 # Lint entire monorepo (ESLint)
-pnpm lint
+bun lint
 
 # Fix linting errors automatically
-pnpm lint:fix
+bun lint:fix
 
 # Type check TypeScript files
-pnpm typecheck
+bun typecheck
 
 # Format code (Prettier)
-pnpm format
+bun format
 
 # Run all checks (lint + typecheck + format)
-pnpm check
+bun check
 ```
 
 ### Package Management
 
 ```bash
 # Add dependency to root
-pnpm add -w <package-name>
+bun add -w <package-name>
 
 # Add dev dependency to specific package
-pnpm --filter=@evara/vue add -D <package-name>
+bun run --filter=@evara/vue add -D <package-name>
 
 # Add peer dependency
-pnpm --filter=@evara/vue add -P react
+bun run --filter=@evara/vue add -P react
 
 # Remove dependency
-pnpm --filter=@evara/vue remove <package-name>
+bun run --filter=@evara/vue remove <package-name>
 
 # Update dependencies
-pnpm update
+bun update
 ```
 
 ## Turborepo
@@ -233,13 +233,13 @@ Run tasks for specific packages:
 
 ```bash
 # Run lint for only Vue package
-pnpm lint --filter=@evara/vue
+bun lint --filter=@evara/vue
 
 # Run tests for all components in packages/
-pnpm test --filter="packages/*"
+bun test --filter="packages/*"
 
 # Run dev for package and its dependents
-pnpm dev --filter=@evara/core...
+bun dev --filter=@evara/core...
 ```
 
 ## Workspace Packages
@@ -262,13 +262,13 @@ Each package defines its dependencies in `package.json`. Local packages are refe
 
 ```bash
 # Run dev in Vue package
-pnpm --filter=@evara/vue dev
+bun run --filter=@evara/vue dev
 
 # Run build in React package
-pnpm --filter=@evara/react build
+bun run --filter=@evara/react build
 
 # Run tests in Core package
-pnpm --filter=@evara/core test
+bun run --filter=@evara/core test
 ```
 
 ## IDE Setup
@@ -321,7 +321,7 @@ Create or update `.vscode/settings.json`:
 We use Husky to run checks before commits:
 
 ```bash
-# Hooks automatically install on: pnpm install
+# Hooks automatically install on: bun install
 # They run: lint, typecheck, and format
 ```
 
@@ -418,7 +418,7 @@ Create `.vscode/launch.json`:
       "type": "node",
       "request": "launch",
       "name": "Debug Vitest",
-      "runtimeExecutable": "pnpm",
+      "runtimeExecutable": "bun",
       "runtimeArgs": ["test", "--inspect-brk"],
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen"
@@ -449,10 +449,10 @@ If you add a dependency to a package, make sure it matches the root version:
 
 ```bash
 # Check root version
-pnpm why react
+bun why react
 
 # Match in individual package
-pnpm --filter=@evara/react add react@latest
+bun run --filter=@evara/react add react@latest
 ```
 
 ### 2. Building Before Publishing
@@ -460,8 +460,8 @@ pnpm --filter=@evara/react add react@latest
 Always build before testing:
 
 ```bash
-pnpm build
-pnpm test  # Uses dist/ not src/
+bun build
+bun test  # Uses dist/ not src/
 ```
 
 ### 3. Cached Test Failures
@@ -469,8 +469,8 @@ pnpm test  # Uses dist/ not src/
 If tests mysteriously pass/fail inconsistently:
 
 ```bash
-pnpm clean  # Removes all dist/ and .turbo/
-pnpm test
+bun clean  # Removes all dist/ and .turbo/
+bun test
 ```
 
 ### 4. Local Package Installation
@@ -483,13 +483,13 @@ Changes to local packages (e.g., `@evara/core`) are immediately available when u
 
 ```bash
 # Only run tasks for changed packages (monorepo intelligence)
-pnpm build --only-changed
+bun build --only-changed
 
 # Skip turbo cache
-pnpm build --no-cache
+bun build --no-cache
 
 # Parallel with concurrency limit
-pnpm build --concurrency=4
+bun build --concurrency=4
 ```
 
 ### Watch Mode
@@ -498,25 +498,25 @@ When developing, keep separate terminals:
 
 ```bash
 # Terminal 1: Build core/components library in watch
-pnpm --filter=@evara/vue dev
+bun run --filter=@evara/vue dev
 
 # Terminal 2: Dev server for demo app
-pnpm --filter=vue-demo dev
+bun run --filter=vue-demo dev
 
 # Terminal 3: Run tests in watch
-pnpm test --watch
+bun test --watch
 ```
 
 ### Cold Start
 
-First `pnpm install` takes time. Subsequent runs are cached:
+First `bun install` takes time. Subsequent runs are cached:
 
 ```bash
 # First run (slow)
-pnpm install
+bun install
 
 # Subsequent runs (fast)
-pnpm install  # Only adds new deps if needed
+bun install  # Only adds new deps if needed
 ```
 
 ## Troubleshooting
@@ -525,18 +525,18 @@ pnpm install  # Only adds new deps if needed
 
 ```bash
 # Reinstall all dependencies
-pnpm install
+bun install
 
 # If still broken, clean cache
-pnpm clean
-pnpm install
+bun clean
+bun install
 ```
 
 ### TypeScript errors in one package but not others
 
 ```bash
 # Ensure tsconfig references are correct
-pnpm typecheck --filter=package-name
+bun typecheck --filter=package-name
 ```
 
 ### Tests fail locally but pass in CI
@@ -546,17 +546,17 @@ pnpm typecheck --filter=package-name
 rm -rf node_modules/.vitest
 
 # Rebuild from scratch
-pnpm clean
-pnpm install
-pnpm test
+bun clean
+bun install
+bun test
 ```
 
 ### ESLint/Prettier conflicts
 
 ```bash
 # Run both in order
-pnpm lint:fix    # ESLint first
-pnpm format      # Prettier second
+bun lint:fix    # ESLint first
+bun format      # Prettier second
 ```
 
 ### Node version mismatch
@@ -575,7 +575,7 @@ volta install node@22
 ## Useful Resources
 
 - **Turborepo docs**: <https://turbo.build/repo/docs>
-- **pnpm workspaces**: <https://pnpm.io/workspaces>
+- **bun workspaces**: <https://bun.io/workspaces>
 - **Vitest docs**: <https://vitest.dev>
 - **TypeScript handbook**: <https://www.typescriptlang.org/docs>
 - **Vue 3 guide**: <https://vuejs.org>

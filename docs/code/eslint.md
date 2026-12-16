@@ -702,13 +702,13 @@ generated/
 ### Check Entire Monorepo
 
 ```bash
-pnpm lint
+bun lint
 ```
 
 ### Fix Auto-fixable Errors
 
 ```bash
-pnpm lint:fix
+bun lint:fix
 ```
 
 Fixes:
@@ -721,15 +721,15 @@ Fixes:
 ### Check Specific Package
 
 ```bash
-pnpm --filter=@evara/vue lint
-pnpm --filter=@evara/react lint:fix
+bun run --filter=@evara/vue lint
+bun run --filter=@evara/react lint:fix
 ```
 
 ### Check Specific File
 
 ```bash
-pnpm exec eslint src/components/Button/Button.tsx
-pnpm exec eslint --fix src/components/Button/Button.tsx
+bunx eslint src/components/Button/Button.tsx
+bunx eslint --fix src/components/Button/Button.tsx
 ```
 
 ## CI/CD Enforcement

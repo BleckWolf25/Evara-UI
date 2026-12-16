@@ -9,7 +9,7 @@
 ```bash
 npm install @bleckwolf25/unplugin -D
 # or
-pnpm add @bleckwolf25/unplugin -D
+bun add @bleckwolf25/unplugin -D
 ```
 
 ## 🚀 Usage

@@ -377,33 +377,33 @@ const obj = {
 
 ```bash
 # Format everything
-pnpm format
+bun format
 
 # or manually
-pnpm exec prettier --write .
+bunx prettier --write .
 ```
 
 ### Format Specific Files
 
 ```bash
 # Format one file
-pnpm exec prettier --write src/components/Button/Button.tsx
+bunx prettier --write src/components/Button/Button.tsx
 
 # Format a directory
-pnpm exec prettier --write src/components/
+bunx prettier --write src/components/
 
 # Format by pattern
-pnpm exec prettier --write "src/**/*.{ts,tsx,vue}"
+bunx prettier --write "src/**/*.{ts,tsx,vue}"
 ```
 
 ### Check Without Formatting
 
 ```bash
 # Check if files are formatted (CI/CD uses this)
-pnpm exec prettier --check .
+bunx prettier --check .
 
 # Useful before committing
-pnpm exec prettier --check src/
+bunx prettier --check src/
 ```
 
 ## IDE Integration
@@ -447,7 +447,7 @@ Using [vim-prettier](https://github.com/prettier/vim-prettier):
 ```vim
 " In your init.vim or init.lua
 " Auto-format on save
-autocmd BufWritePost *.ts,*.tsx,*.vue,*.js silent execute '!pnpm exec prettier --write %'
+autocmd BufWritePost *.ts,*.tsx,*.vue,*.js silent execute '!bunx prettier --write %'
 ```
 
 Or use [null-ls](https://github.com/jose-elias-alvarez/null-ls.nvim) with Neovim.
@@ -460,8 +460,8 @@ Or use [null-ls](https://github.com/jose-elias-alvarez/null-ls.nvim) with Neovim
 
 If you see conflicts:
 
-1. Run `pnpm lint:fix` first (ESLint)
-2. Then `pnpm format` second (Prettier)
+1. Run `bun lint:fix` first (ESLint)
+2. Then `bun format` second (Prettier)
 
 Order matters because ESLint can introduce formatting that Prettier cleans up.
 
@@ -494,7 +494,7 @@ const message = 'This is a very long message that exceeds the print width limit'
 
 ```bash
 # Verify Prettier sees your config
-pnpm exec prettier --find-config-path .
+bunx prettier --find-config-path .
 ```
 
 ### "Different formatting locally vs CI"
@@ -505,10 +505,10 @@ pnpm exec prettier --find-config-path .
 
 ```bash
 # Use exact version from package.json
-pnpm install
+bun install
 
 # Verify version
-pnpm exec prettier --version
+bunx prettier --version
 
 # Should match prettier.config.js comments
 ```
@@ -519,8 +519,8 @@ Husky runs Prettier automatically on staged files:
 
 ```bash
 # Triggered on `git commit`
-pnpm lint:fix    # ESLint fixes
-pnpm format      # Prettier formats
+bun lint:fix    # ESLint fixes
+bun format      # Prettier formats
 # If changes exist, commit is blocked
 # Stage the formatted changes and retry
 ```

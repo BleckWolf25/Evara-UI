@@ -349,8 +349,8 @@ Start with these 10 (ordered by complexity, easier first):
 ## Monorepo Setup
 
 ```bash
-# Use pnpm for workspace efficiency
-pnpm init
+# Use bun for workspace efficiency
+bun init
 ```
 
 ```json
@@ -541,7 +541,7 @@ Use **Changesets** from day 1. Your future self will thank you.
 
 ## First Week Action Items
 
-1. **Set up monorepo** (pnpm + turbo + tsup)
+1. **Set up monorepo** (bun + turbo + tsup)
 2. **Create design tokens** (colors, spacing, typography)
 3. **Build Button + Input + Checkbox** (prove the architecture works)
 4. **Write tests** (establish patterns)
@@ -673,12 +673,12 @@ Users can:
 
 2. **Copy the Button implementation** (1 hour)
    - Copy artifacts into respective package folders
-   - Run `pnpm build` to verify everything compiles
+   - Run `bun build` to verify everything compiles
 
 3. **Test in Vue playground** (30 minutes)
 
    ```bash
-   pnpm --filter vue-playground dev
+   bun run --filter vue-playground dev
    ```
 
    - Verify all variants, sizes, states work
@@ -687,7 +687,7 @@ Users can:
 4. **Test in Nuxt playground** (30 minutes)
 
    ```bash
-   pnpm --filter nuxt-playground dev
+   bun run --filter nuxt-playground dev
    ```
 
    - Verify no hydration errors in console

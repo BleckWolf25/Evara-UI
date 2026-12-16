@@ -19,7 +19,7 @@ Evara UI is a premium, open-source, highly scalable UI library. It provides modu
 ### Prerequisites
 
 - **Node.js** 22.0.0 or higher
-- **PNPM** 10.0.0 or higher
+- **Bun** 10.0.0 or higher
 
 ### Installation
 
@@ -33,26 +33,26 @@ Evara UI is a premium, open-source, highly scalable UI library. It provides modu
 2. Install the monorepo dependencies:
 
    ```bash
-   pnpm install
+   bun install
    ```
 
 3. Build all workspace packages:
 
    ```bash
-   pnpm build
+   bun build
    ```
 
 ## 📝 Available Commands
 
-- `pnpm dev` - Start development servers for all package showcases and documentation
-- `pnpm build` - Compile all packages and build demo sites for production
-- `pnpm lint` - Run ESLint verification across packages and examples
-- `pnpm lint:fix` - Run ESLint code formatter and automated fix resolver
-- `pnpm typecheck` - Run TypeScript compiler checks on all project workspaces
-- `pnpm test` - Run Vitest unit and integration tests across packages
-- `pnpm test:e2e` - Run Playwright end-to-end integration tests
-- `pnpm changeset` - Add a new version release changeset entry
-- `pnpm release` - Version packages via changeset and publish to npm registry
+- `bun dev` - Start development servers for all package showcases and documentation
+- `bun build` - Compile all packages and build demo sites for production
+- `bun lint` - Run ESLint verification across packages and examples
+- `bun lint:fix` - Run ESLint code formatter and automated fix resolver
+- `bun typecheck` - Run TypeScript compiler checks on all project workspaces
+- `bun test` - Run Vitest unit and integration tests across packages
+- `bun test:e2e` - Run Playwright end-to-end integration tests
+- `bun changeset` - Add a new version release changeset entry
+- `bun release` - Version packages via changeset and publish to npm registry
 
 ## 🏗️ Project Structure
 
@@ -76,7 +76,7 @@ EvaraUI/
 ├── docs/                      # VitePress design system documentation website
 ├── .github/workflows/         # CI/CD workflows (ci.yml, release.yml)
 ├── eslint.config.ts           # Unified ESLint configuration
-├── pnpm-workspace.yaml        # PNPM workspace package declarations
+├── package.json workspaces      # Bun workspace package declarations
 └── package.json               # Monorepo root scripts and devDependencies
 ```
 
@@ -87,7 +87,7 @@ The project uses **Vitest** for unit and integration testing and **Playwright** 
 ### Run Unit Tests
 
 ```bash
-pnpm test
+bun test
 ```
 
 ## 🤝 Contributing
@@ -110,4 +110,4 @@ For questions or support, please open an issue on GitHub or contact [joao.coutin
 
 ---
 
-Built with ❤️ using TypeScript, PNPM, and Turborepo
+Built with ❤️ using TypeScript, Bun, and Turborepo

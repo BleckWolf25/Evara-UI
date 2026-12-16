@@ -12,7 +12,7 @@
   "license": "MIT",
   "engines": {
     "node": ">=22.0.0",
-    "pnpm": ">=10.0.0"
+    "bun": ">=1.3.0"
   },
   "workspaces": [
     "packages/*",
@@ -23,21 +23,21 @@
   },
   "scripts": {
     "build": "turbo run build",
-    "clean": "node scripts/cleanup.js && pnpm install",
+    "clean": "node scripts/cleanup.js && bun install",
     "dev": "turbo run dev --parallel",
-    "docs:dev": "pnpm --filter @bleckwolf25/docs dev",
-    "docs:build": "pnpm --filter @bleckwolf25/docs build",
-    "docs:preview": "pnpm --filter @bleckwolf25/docs preview",
-    "dev:react": "pnpm --filter @bleckwolf25/react-vite-showcase dev",
-    "dev:next": "pnpm --filter @bleckwolf25/react-nextjs-app dev",
-    "dev:vue": "pnpm --filter @bleckwolf25/vue-vite-showcase dev",
-    "dev:nuxt": "pnpm --filter @bleckwolf25/nuxt-app dev",
-    "dev:vanilla": "pnpm --filter @bleckwolf25/core-vanilla-html dev",
-    "dev:webcomponents": "pnpm --filter @bleckwolf25/core-webcomponents dev",
+    "docs:dev": "bun run --filter @bleckwolf25/docs dev",
+    "docs:build": "bun run --filter @bleckwolf25/docs build",
+    "docs:preview": "bun run --filter @bleckwolf25/docs preview",
+    "dev:react": "bun run --filter @bleckwolf25/react-vite-showcase dev",
+    "dev:next": "bun run --filter @bleckwolf25/react-nextjs-app dev",
+    "dev:vue": "bun run --filter @bleckwolf25/vue-vite-showcase dev",
+    "dev:nuxt": "bun run --filter @bleckwolf25/nuxt-app dev",
+    "dev:vanilla": "bun run --filter @bleckwolf25/core-vanilla-html dev",
+    "dev:webcomponents": "bun run --filter @bleckwolf25/core-webcomponents dev",
     "lint": "turbo run lint",
     "lint:fix": "eslint . --fix",
     "test": "turbo run test",
-    "test:e2e": "pnpm --filter @bleckwolf25/e2e test",
+    "test:e2e": "bun run --filter @bleckwolf25/e2e test",
     "test:coverage": "turbo run test -- --coverage",
     "typecheck": "turbo run typecheck",
     "changeset": "changeset",
@@ -68,6 +68,5 @@
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^3.2.6",
     "vue-eslint-parser": "^10.4.1"
-  },
-  "packageManager": "pnpm@10.25.0"
+  }
 }

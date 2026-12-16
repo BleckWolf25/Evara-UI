@@ -23,19 +23,19 @@ This document outlines testing standards, patterns, and expectations for the Eva
 
 ```bash
 # Run all tests
-pnpm test
+bun test
 
 # Run tests in specific package
-pnpm --filter=@evara/vue test
+bun run --filter=@evara/vue test
 
 # Watch mode during development
-pnpm test --watch
+bun test --watch
 
 # Run with coverage report
-pnpm test --coverage
+bun test --coverage
 
 # Run UI dashboard
-pnpm test --ui
+bun test --ui
 ```
 
 ## Test File Organization
@@ -542,14 +542,14 @@ wrapper.find('.selector').exists();
 Use Vitest UI for visual debugging:
 
 ```bash
-pnpm test --ui
+bun test --ui
 ```
 
 ## CI/CD Integration
 
 Tests run automatically on:
 
-1. **Pre-commit**: Husky runs `pnpm test` on staged files
+1. **Pre-commit**: Husky runs `bun test` on staged files
 2. **Pull Request**: Full test suite with coverage report
 3. **Pre-release**: All tests must pass before publishing to NPM
 
@@ -604,7 +604,7 @@ it('responds to prop changes via watchers', async () => {
 View coverage after running tests:
 
 ```bash
-pnpm test --coverage
+bun test --coverage
 ```
 
 This generates:

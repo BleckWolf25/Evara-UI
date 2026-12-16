@@ -9,23 +9,23 @@ Install the package corresponding to your framework:
 ::: code-group
 
 ```bash [React]
-pnpm add @bleckwolf25/react @bleckwolf25/styles
+bun add @bleckwolf25/react @bleckwolf25/styles
 ```
 
 ```bash [Vue 3]
-pnpm add @bleckwolf25/vue @bleckwolf25/styles
+bun add @bleckwolf25/vue @bleckwolf25/styles
 ```
 
 ```bash [Nuxt 3 & 4]
-pnpm add @bleckwolf25/nuxt
+bun add @bleckwolf25/nuxt
 ```
 
 ```bash [Svelte 4 & 5]
-pnpm add @bleckwolf25/svelte @bleckwolf25/styles
+bun add @bleckwolf25/svelte @bleckwolf25/styles
 ```
 
 ```bash [Web Components / HTML]
-pnpm add @bleckwolf25/core @bleckwolf25/styles
+bun add @bleckwolf25/core @bleckwolf25/styles
 ```
 
 :::

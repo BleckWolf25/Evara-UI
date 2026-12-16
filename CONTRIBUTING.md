@@ -70,12 +70,12 @@ To submit code changes:
 
 ## Development Setup
 
-This project is built with **TypeScript**, **PNPM**, and **Turborepo**.
+This project is built with **TypeScript**, **Bun**, and **Turborepo**.
 
 ### Prerequisites
 
 - **Node.js** 22.0.0 or higher: Ensure you have Node.js installed.
-- **PNPM** 10.0.0 or higher: We use PNPM for package workspace dependency management.
+- **Bun** 10.0.0 or higher: We use Bun for package workspace dependency management.
 - **Git**: Installed and configured on your system.
 
 ### Setting Up Your Workspace
@@ -90,35 +90,35 @@ This project is built with **TypeScript**, **PNPM**, and **Turborepo**.
 2. **Install monorepo dependencies:**
 
    ```bash
-   pnpm install
+   bun install
    ```
 
 ### Development Commands
 
-Use the following PNPM commands in your project root:
+Use the following Bun commands in your project root:
 
 - **Start all showcases and documentation locally:**
 
   ```bash
-  pnpm dev
+  bun dev
   ```
 
 - **Compile and package all workspaces:**
 
   ```bash
-  pnpm build
+  bun build
   ```
 
 - **Run all automated tests:**
 
   ```bash
-  pnpm test
+  bun test
   ```
 
 - **Run ESLint checks:**
 
   ```bash
-  pnpm lint
+  bun lint
   ```
 
 ---

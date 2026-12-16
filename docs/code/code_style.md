@@ -434,16 +434,16 @@ All code is checked by:
 
 ```bash
 # Run linting
-pnpm lint
+bun lint
 
 # Fix auto-fixable issues
-pnpm lint:fix
+bun lint:fix
 
 # Type checking
-pnpm typecheck
+bun typecheck
 
 # Formatting (Prettier)
-pnpm format
+bun format
 ```
 
 Code that violates these rules **will not pass CI/CD** and PRs will be blocked until resolved.

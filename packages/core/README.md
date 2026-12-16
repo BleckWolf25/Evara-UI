@@ -9,7 +9,7 @@
 ```bash
 npm install @bleckwolf25/core
 # or
-pnpm add @bleckwolf25/core
+bun add @bleckwolf25/core
 ```
 
 ## 🚀 Usage

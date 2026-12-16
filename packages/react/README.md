@@ -9,7 +9,7 @@
 ```bash
 npm install @bleckwolf25/react @bleckwolf25/styles
 # or
-pnpm add @bleckwolf25/react @bleckwolf25/styles
+bun add @bleckwolf25/react @bleckwolf25/styles
 ```
 
 ## 🚀 Getting Started

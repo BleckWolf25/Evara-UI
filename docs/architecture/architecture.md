@@ -332,19 +332,19 @@ Turbo uses `dependsOn` to enforce build order:
 
 ```bash
 # Build everything in dependency order
-pnpm build
+bun build
 
 # Build only changed packages + their dependents
-pnpm build --filter="[origin/main]"
+bun build --filter="[origin/main]"
 
 # Build one package and its dependencies
-pnpm --filter=@evara/react build
+bun run --filter=@evara/react build
 
 # Skip cache (force rebuild)
-pnpm build --no-cache
+bun build --no-cache
 
 # See task execution plan
-pnpm build --dry-run
+bun build --dry-run
 ```
 
 ## Import Aliases
@@ -513,7 +513,7 @@ We use [Changesets](https://github.com/changesets/changesets) for semantic versi
 
 ```bash
 # Add a changeset when fixing bugs or adding features
-pnpm changeset
+bun changeset
 
 # Generates an entry describing the change
 # Version bumps are automated in CI/CD
@@ -562,22 +562,22 @@ import '@evara/react/styles';
 
 ```bash
 # Build everything (respects dependency order)
-pnpm build
+bun build
 
 # Start all dev servers
-pnpm dev
+bun dev
 
 # Run all tests
-pnpm test
+bun test
 
 # Lint + typecheck + format
-pnpm lint && pnpm typecheck
+bun lint && bun typecheck
 
 # Work on specific package
-pnpm --filter=@evara/vue dev
+bun run --filter=@evara/vue dev
 
 # Run in specific package's directory
-pnpm --filter=@evara/core test --watch
+bun run --filter=@evara/core test --watch
 ```
 
 ### Filtering Syntax
@@ -697,7 +697,7 @@ Changes to `@evara/core` automatically cascade:
 # Update core
 # Rebuild React/Vue automatically (turbo dependency)
 # Examples pick up changes
-pnpm build
+bun build
 ```
 
 ### Framework-Specific Changes
@@ -710,18 +710,18 @@ Strategy for keeping dependencies current:
 
 ```bash
 # Check for updates
-pnpm update --latest
+bun update --latest
 
 # Update major versions
-pnpm update --interactive
+bun update --interactive
 
 # Lock to specific versions
-pnpm add -w <package>@<version>
+bun add -w <package>@<version>
 ```
 
 Always test after major updates:
 
 ```bash
-pnpm clean && pnpm install
-pnpm build && pnpm test
+bun clean && bun install
+bun build && bun test
 ```

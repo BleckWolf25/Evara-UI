@@ -4,8 +4,8 @@ package-lock.json
 npm-debug.log*
 npm-error.log*
 
-# pnpm
-pnpm-lock.yaml.backup
+# bun
+bun.lockb
 .pnp
 .pnp.*
 

@@ -131,16 +131,16 @@ async function cleanup() {
   let errorCount = 0
 
   // ---------- ROOT DEPENDENCIES AND LOCKFILES
-  logSection('Removing pnpm and dependencies')
-  const lockFile = path.join(rootDir, 'pnpm-lock.yaml')
+  logSection('Removing bun and dependencies')
+  const lockFile = path.join(rootDir, 'bun.lock')
   const nodeModules = path.join(rootDir, 'node_modules')
 
   if (await pathExists(lockFile)) {
     if (await removeFile(lockFile)) {
-      logItem('pnpm-lock.yaml', '✓')
+      logItem('bun.lock', '✓')
       removedCount++
     } else {
-      logItem('pnpm-lock.yaml', '✗')
+      logItem('bun.lock', '✗')
       errorCount++
     }
   }
@@ -258,7 +258,7 @@ async function cleanup() {
     log(`Errors encountered: ${errorCount}`, 'red')
   }
 
-  log(`\n✨ Cleanup complete! Run 'pnpm install' to reinstall dependencies.\n`, 'cyan')
+  log(`\n✨ Cleanup complete! Run 'bun install' to reinstall dependencies.\n`, 'cyan')
 
   process.exit(errorCount > 0 ? 1 : 0)
 }

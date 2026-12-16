@@ -5,7 +5,7 @@ Evara UI provides full Svelte 4 & 5 support through `@bleckwolf25/svelte`, offer
 ## Installation
 
 ```bash
-pnpm add @bleckwolf25/svelte @bleckwolf25/styles
+bun add @bleckwolf25/svelte @bleckwolf25/styles
 ```
 
 ---
