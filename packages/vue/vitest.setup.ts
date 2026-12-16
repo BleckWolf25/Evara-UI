@@ -17,7 +17,7 @@
 // ---------- IMPORTS
 import { afterEach } from 'vitest'
 import { cleanup } from '@testing-library/vue'
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom/vitest'
 
 console.log('--- VITEST VUE SETUP RUNNING ---')
 

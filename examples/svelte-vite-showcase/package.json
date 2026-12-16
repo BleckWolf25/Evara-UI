@@ -15,10 +15,10 @@
     "@bleckwolf25/svelte": "workspace:*"
   },
   "devDependencies": {
-    "@sveltejs/vite-plugin-svelte": "^3.1.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/node": "^20.14.9",
     "svelte": "^5.55.7",
     "typescript": "^5.5.2",
-    "vite": "^6.4.3"
+    "vite": "^8.4.4"
   }
 }

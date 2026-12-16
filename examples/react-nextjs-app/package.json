@@ -12,14 +12,14 @@
     "@bleckwolf25/core": "workspace:*",
     "@bleckwolf25/react": "workspace:*",
     "@bleckwolf25/styles": "workspace:*",
-    "next": "^15.5.21",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "next": "^16.5.2",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
     "@types/node": "^26.1.1",
-    "@types/react": "^18.3.1",
-    "@types/react-dom": "^18.3.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
     "typescript": "^5.9.3"
   }
 }

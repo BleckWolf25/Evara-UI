@@ -5,7 +5,7 @@
     "jsxImportSource": "vue",
     "composite": false,
     "noPropertyAccessFromIndexSignature": false,
-    "types": ["vitest", "@testing-library/jest-dom"]
+    "types": ["vitest", "@testing-library/jest-dom/vitest"]
   },
   "include": ["src/**/*", "vitest.setup.ts"],
   "exclude": ["dist", "node_modules"]
