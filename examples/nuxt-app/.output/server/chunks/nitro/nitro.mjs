@@ -1,5 +1,9 @@
-import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import http, { Server as Server$1 } from 'node:http';
-import https, { Server } from 'node:https';
+import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import { createHead as createHead$1 } from 'unhead/server';
+import { u as unref } from '../_/vue.mjs';
+import { DeprecationsPlugin } from 'unhead/legacy';
+import { PromisesPlugin, TemplateParamsPlugin, AliasSortingPlugin } from 'unhead/plugins';
+import Bt, { Server as Server$1 } from 'node:http';
+import zs, { Server } from 'node:https';
 import { EventEmitter } from 'node:events';
 import { Buffer as Buffer$1 } from 'node:buffer';
 import { promises, existsSync } from 'node:fs';
@@ -75,29 +79,24 @@ function destr(value, options = {}) {
   }
 }
 
-const HASH_RE = /#/g;
+const HASH_RE$1 = /#/g;
 const AMPERSAND_RE = /&/g;
 const SLASH_RE = /\//g;
 const EQUAL_RE = /=/g;
-const IM_RE = /\?/g;
 const PLUS_RE = /\+/g;
 const ENC_CARET_RE = /%5e/gi;
 const ENC_BACKTICK_RE = /%60/gi;
-const ENC_PIPE_RE = /%7c/gi;
+const ENC_PIPE_RE$1 = /%7c/gi;
 const ENC_SPACE_RE = /%20/gi;
 const ENC_SLASH_RE = /%2f/gi;
-const ENC_ENC_SLASH_RE = /%252f/gi;
 function encode(text) {
-  return encodeURI("" + text).replace(ENC_PIPE_RE, "|");
+  return encodeURI("" + text).replace(ENC_PIPE_RE$1, "|");
 }
 function encodeQueryValue(input) {
-  return encode(typeof input === "string" ? input : JSON.stringify(input)).replace(PLUS_RE, "%2B").replace(ENC_SPACE_RE, "+").replace(HASH_RE, "%23").replace(AMPERSAND_RE, "%26").replace(ENC_BACKTICK_RE, "`").replace(ENC_CARET_RE, "^").replace(SLASH_RE, "%2F");
+  return encode(typeof input === "string" ? input : JSON.stringify(input)).replace(PLUS_RE, "%2B").replace(ENC_SPACE_RE, "+").replace(HASH_RE$1, "%23").replace(AMPERSAND_RE, "%26").replace(ENC_BACKTICK_RE, "`").replace(ENC_CARET_RE, "^").replace(SLASH_RE, "%2F");
 }
 function encodeQueryKey(text) {
   return encodeQueryValue(text).replace(EQUAL_RE, "%3D");
-}
-function encodePath(text) {
-  return encode(text).replace(HASH_RE, "%23").replace(IM_RE, "%3F").replace(ENC_ENC_SLASH_RE, "%2F").replace(AMPERSAND_RE, "%26").replace(PLUS_RE, "%2B");
 }
 function decode(text = "") {
   try {
@@ -162,8 +161,6 @@ function stringifyQuery(query) {
 const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{1,2})/;
 const PROTOCOL_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{2})?/;
 const PROTOCOL_RELATIVE_REGEX = /^([/\\]\s*){2,}[^/\\]/;
-const PROTOCOL_SCRIPT_RE = /^[\s\0]*(blob|data|javascript|vbscript):$/i;
-const TRAILING_SLASH_RE = /\/$|\/\?|\/#/;
 const JOIN_LEADING_SLASH_RE = /^\.?\//;
 function hasProtocol(inputString, opts = {}) {
   if (typeof opts === "boolean") {
@@ -174,52 +171,20 @@ function hasProtocol(inputString, opts = {}) {
   }
   return PROTOCOL_REGEX.test(inputString) || (opts.acceptRelative ? PROTOCOL_RELATIVE_REGEX.test(inputString) : false);
 }
-function isScriptProtocol(protocol) {
-  return !!protocol && PROTOCOL_SCRIPT_RE.test(protocol);
-}
 function hasTrailingSlash(input = "", respectQueryAndFragment) {
-  if (!respectQueryAndFragment) {
+  {
     return input.endsWith("/");
   }
-  return TRAILING_SLASH_RE.test(input);
 }
 function withoutTrailingSlash(input = "", respectQueryAndFragment) {
-  if (!respectQueryAndFragment) {
+  {
     return (hasTrailingSlash(input) ? input.slice(0, -1) : input) || "/";
   }
-  if (!hasTrailingSlash(input, true)) {
-    return input || "/";
-  }
-  let path = input;
-  let fragment = "";
-  const fragmentIndex = input.indexOf("#");
-  if (fragmentIndex !== -1) {
-    path = input.slice(0, fragmentIndex);
-    fragment = input.slice(fragmentIndex);
-  }
-  const [s0, ...s] = path.split("?");
-  const cleanPath = s0.endsWith("/") ? s0.slice(0, -1) : s0;
-  return (cleanPath || "/") + (s.length > 0 ? `?${s.join("?")}` : "") + fragment;
 }
 function withTrailingSlash(input = "", respectQueryAndFragment) {
-  if (!respectQueryAndFragment) {
+  {
     return input.endsWith("/") ? input : input + "/";
   }
-  if (hasTrailingSlash(input, true)) {
-    return input || "/";
-  }
-  let path = input;
-  let fragment = "";
-  const fragmentIndex = input.indexOf("#");
-  if (fragmentIndex !== -1) {
-    path = input.slice(0, fragmentIndex);
-    fragment = input.slice(fragmentIndex);
-    if (!path) {
-      return fragment;
-    }
-  }
-  const [s0, ...s] = path.split("?");
-  return s0 + "/" + (s.length > 0 ? `?${s.join("?")}` : "") + fragment;
 }
 function hasLeadingSlash(input = "") {
   return input.startsWith("/");
@@ -261,7 +226,7 @@ function withQuery(input, query) {
   parsed.search = stringifyQuery(mergedQuery);
   return stringifyParsedURL(parsed);
 }
-function getQuery$1(input) {
+function getQuery(input) {
   return parseQuery(parseURL(input).search);
 }
 function isEmptyURL(url) {
@@ -326,21 +291,6 @@ function joinRelativeURL(..._input) {
   }
   return url;
 }
-function isEqual(a, b, options = {}) {
-  if (!options.trailingSlash) {
-    a = withTrailingSlash(a);
-    b = withTrailingSlash(b);
-  }
-  if (!options.leadingSlash) {
-    a = withLeadingSlash(a);
-    b = withLeadingSlash(b);
-  }
-  if (!options.encoding) {
-    a = decode(a);
-    b = decode(b);
-  }
-  return a === b;
-}
 
 const protocolRelative = Symbol.for("ufo:protocolRelative");
 function parseURL(input = "", defaultProto) {
@@ -360,7 +310,7 @@ function parseURL(input = "", defaultProto) {
     };
   }
   if (!hasProtocol(input, { acceptRelative: true })) {
-    return parsePath(input);
+    return defaultProto ? parseURL(defaultProto + input) : parsePath(input);
   }
   const [, protocol = "", auth, hostAndPath = ""] = input.replace(/\\/g, "/").match(/^[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || [];
   let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)?/) || [];
@@ -687,7 +637,7 @@ const defuFn = createDefu((object, key, currentValue) => {
   }
 });
 
-function o(n){throw new Error(`${n} is not implemented yet!`)}let i$1 = class i extends EventEmitter{__unenv__={};readableEncoding=null;readableEnded=true;readableFlowing=false;readableHighWaterMark=0;readableLength=0;readableObjectMode=false;readableAborted=false;readableDidRead=false;closed=false;errored=null;readable=false;destroyed=false;static from(e,t){return new i(t)}constructor(e){super();}_read(e){}read(e){}setEncoding(e){return this}pause(){return this}resume(){return this}isPaused(){return  true}unpipe(e){return this}unshift(e,t){}wrap(e){return this}push(e,t){return  false}_destroy(e,t){this.removeAllListeners();}destroy(e){return this.destroyed=true,this._destroy(e),this}pipe(e,t){return {}}compose(e,t){throw new Error("Method not implemented.")}[Symbol.asyncDispose](){return this.destroy(),Promise.resolve()}async*[Symbol.asyncIterator](){throw o("Readable.asyncIterator")}iterator(e){throw o("Readable.iterator")}map(e,t){throw o("Readable.map")}filter(e,t){throw o("Readable.filter")}forEach(e,t){throw o("Readable.forEach")}reduce(e,t,r){throw o("Readable.reduce")}find(e,t){throw o("Readable.find")}findIndex(e,t){throw o("Readable.findIndex")}some(e,t){throw o("Readable.some")}toArray(e){throw o("Readable.toArray")}every(e,t){throw o("Readable.every")}flatMap(e,t){throw o("Readable.flatMap")}drop(e,t){throw o("Readable.drop")}take(e,t){throw o("Readable.take")}asIndexedPairs(e){throw o("Readable.asIndexedPairs")}};let l$1 = class l extends EventEmitter{__unenv__={};writable=true;writableEnded=false;writableFinished=false;writableHighWaterMark=0;writableLength=0;writableObjectMode=false;writableCorked=0;closed=false;errored=null;writableNeedDrain=false;writableAborted=false;destroyed=false;_data;_encoding="utf8";constructor(e){super();}pipe(e,t){return {}}_write(e,t,r){if(this.writableEnded){r&&r();return}if(this._data===void 0)this._data=e;else {const s=typeof this._data=="string"?Buffer$1.from(this._data,this._encoding||t||"utf8"):this._data,a=typeof e=="string"?Buffer$1.from(e,t||this._encoding||"utf8"):e;this._data=Buffer$1.concat([s,a]);}this._encoding=t,r&&r();}_writev(e,t){}_destroy(e,t){}_final(e){}write(e,t,r){const s=typeof t=="string"?this._encoding:"utf8",a=typeof t=="function"?t:typeof r=="function"?r:void 0;return this._write(e,s,a),true}setDefaultEncoding(e){return this}end(e,t,r){const s=typeof e=="function"?e:typeof t=="function"?t:typeof r=="function"?r:void 0;if(this.writableEnded)return s&&s(),this;const a=e===s?void 0:e;if(a){const u=t===s?void 0:t;this.write(a,u,s);}return this.writableEnded=true,this.writableFinished=true,this.emit("close"),this.emit("finish"),this}cork(){}uncork(){}destroy(e){return this.destroyed=true,delete this._data,this.removeAllListeners(),this}compose(e,t){throw new Error("Method not implemented.")}[Symbol.asyncDispose](){return Promise.resolve()}};const c=class{allowHalfOpen=true;_destroy;constructor(e=new i$1,t=new l$1){Object.assign(this,e),Object.assign(this,t),this._destroy=m(e._destroy,t._destroy);}};function _(){return Object.assign(c.prototype,i$1.prototype),Object.assign(c.prototype,l$1.prototype),c}function m(...n){return function(...e){for(const t of n)t(...e);}}const g=_();class A extends g{__unenv__={};bufferSize=0;bytesRead=0;bytesWritten=0;connecting=false;destroyed=false;pending=false;localAddress="";localPort=0;remoteAddress="";remoteFamily="";remotePort=0;autoSelectFamilyAttemptedAddresses=[];readyState="readOnly";constructor(e){super();}write(e,t,r){return  false}connect(e,t,r){return this}end(e,t,r){return this}setEncoding(e){return this}pause(){return this}resume(){return this}setTimeout(e,t){return this}setNoDelay(e){return this}setKeepAlive(e,t){return this}address(){return {}}unref(){return this}ref(){return this}destroySoon(){this.destroy();}resetAndDestroy(){const e=new Error("ERR_SOCKET_CLOSED");return e.code="ERR_SOCKET_CLOSED",this.destroy(e),this}}class y extends i$1{aborted=false;httpVersion="1.1";httpVersionMajor=1;httpVersionMinor=1;complete=true;connection;socket;headers={};trailers={};method="GET";url="/";statusCode=200;statusMessage="";closed=false;errored=null;readable=false;constructor(e){super(),this.socket=this.connection=e||new A;}get rawHeaders(){const e=this.headers,t=[];for(const r in e)if(Array.isArray(e[r]))for(const s of e[r])t.push(r,s);else t.push(r,e[r]);return t}get rawTrailers(){return []}setTimeout(e,t){return this}get headersDistinct(){return p(this.headers)}get trailersDistinct(){return p(this.trailers)}}function p(n){const e={};for(const[t,r]of Object.entries(n))t&&(e[t]=(Array.isArray(r)?r:[r]).filter(Boolean));return e}class w extends l$1{statusCode=200;statusMessage="";upgrading=false;chunkedEncoding=false;shouldKeepAlive=false;useChunkedEncodingByDefault=false;sendDate=false;finished=false;headersSent=false;strictContentLength=false;connection=null;socket=null;req;_headers={};constructor(e){super(),this.req=e;}assignSocket(e){e._httpMessage=this,this.socket=e,this.connection=e,this.emit("socket",e),this._flush();}_flush(){this.flushHeaders();}detachSocket(e){}writeContinue(e){}writeHead(e,t,r){e&&(this.statusCode=e),typeof t=="string"&&(this.statusMessage=t,t=void 0);const s=r||t;if(s&&!Array.isArray(s))for(const a in s)this.setHeader(a,s[a]);return this.headersSent=true,this}writeProcessing(){}setTimeout(e,t){return this}appendHeader(e,t){e=e.toLowerCase();const r=this._headers[e],s=[...Array.isArray(r)?r:[r],...Array.isArray(t)?t:[t]].filter(Boolean);return this._headers[e]=s.length>1?s:s[0],this}setHeader(e,t){return this._headers[e.toLowerCase()]=t,this}setHeaders(e){for(const[t,r]of Object.entries(e))this.setHeader(t,r);return this}getHeader(e){return this._headers[e.toLowerCase()]}getHeaders(){return this._headers}getHeaderNames(){return Object.keys(this._headers)}hasHeader(e){return e.toLowerCase()in this._headers}removeHeader(e){delete this._headers[e.toLowerCase()];}addTrailers(e){}flushHeaders(){}writeEarlyHints(e,t){typeof t=="function"&&t();}}const E=(()=>{const n=function(){};return n.prototype=Object.create(null),n})();function R(n={}){const e=new E,t=Array.isArray(n)||H(n)?n:Object.entries(n);for(const[r,s]of t)if(s){if(e[r]===void 0){e[r]=s;continue}e[r]=[...Array.isArray(e[r])?e[r]:[e[r]],...Array.isArray(s)?s:[s]];}return e}function H(n){return typeof n?.entries=="function"}function v(n={}){if(n instanceof Headers)return n;const e=new Headers;for(const[t,r]of Object.entries(n))if(r!==void 0){if(Array.isArray(r)){for(const s of r)e.append(t,String(s));continue}e.set(t,String(r));}return e}const S=new Set([101,204,205,304]);async function b(n,e){const t=new y,r=new w(t);t.url=e.url?.toString()||"/";let s;if(!t.url.startsWith("/")){const d=new URL(t.url);s=d.host,t.url=d.pathname+d.search+d.hash;}t.method=e.method||"GET",t.headers=R(e.headers||{}),t.headers.host||(t.headers.host=e.host||s||"localhost"),t.connection.encrypted=t.connection.encrypted||e.protocol==="https",t.body=e.body||null,t.__unenv__=e.context,await n(t,r);let a=r._data;(S.has(r.statusCode)||t.method.toUpperCase()==="HEAD")&&(a=null,delete r._headers["content-length"]);const u={status:r.statusCode,statusText:r.statusMessage,headers:r._headers,body:a};return t.destroy(),r.destroy(),u}async function C(n,e,t={}){try{const r=await b(n,{url:e,...t});return new Response(r.body,{status:r.status,statusText:r.statusText,headers:v(r.headers)})}catch(r){return new Response(r.toString(),{status:Number.parseInt(r.statusCode||r.code)||500,statusText:r.statusText})}}
+function o(n){throw new Error(`${n} is not implemented yet!`)}let i$1 = class i extends EventEmitter{__unenv__={};readableEncoding=null;readableEnded=true;readableFlowing=false;readableHighWaterMark=0;readableLength=0;readableObjectMode=false;readableAborted=false;readableDidRead=false;closed=false;errored=null;readable=false;destroyed=false;static from(e,t){return new i(t)}constructor(e){super();}_read(e){}read(e){}setEncoding(e){return this}pause(){return this}resume(){return this}isPaused(){return  true}unpipe(e){return this}unshift(e,t){}wrap(e){return this}push(e,t){return  false}_destroy(e,t){this.removeAllListeners();}destroy(e){return this.destroyed=true,this._destroy(e),this}pipe(e,t){return {}}compose(e,t){throw new Error("Method not implemented.")}[Symbol.asyncDispose](){return this.destroy(),Promise.resolve()}async*[Symbol.asyncIterator](){throw o("Readable.asyncIterator")}iterator(e){throw o("Readable.iterator")}map(e,t){throw o("Readable.map")}filter(e,t){throw o("Readable.filter")}forEach(e,t){throw o("Readable.forEach")}reduce(e,t,r){throw o("Readable.reduce")}find(e,t){throw o("Readable.find")}findIndex(e,t){throw o("Readable.findIndex")}some(e,t){throw o("Readable.some")}toArray(e){throw o("Readable.toArray")}every(e,t){throw o("Readable.every")}flatMap(e,t){throw o("Readable.flatMap")}drop(e,t){throw o("Readable.drop")}take(e,t){throw o("Readable.take")}asIndexedPairs(e){throw o("Readable.asIndexedPairs")}};let l$1 = class l extends EventEmitter{__unenv__={};writable=true;writableEnded=false;writableFinished=false;writableHighWaterMark=0;writableLength=0;writableObjectMode=false;writableCorked=0;closed=false;errored=null;writableNeedDrain=false;writableAborted=false;destroyed=false;_data;_encoding="utf8";constructor(e){super();}pipe(e,t){return {}}_write(e,t,r){if(this.writableEnded){r&&r();return}if(this._data===void 0)this._data=e;else {const s=typeof this._data=="string"?Buffer$1.from(this._data,this._encoding||t||"utf8"):this._data,a=typeof e=="string"?Buffer$1.from(e,t||this._encoding||"utf8"):e;this._data=Buffer$1.concat([s,a]);}this._encoding=t,r&&r();}_writev(e,t){}_destroy(e,t){}_final(e){}write(e,t,r){const s=typeof t=="string"?this._encoding:"utf8",a=typeof t=="function"?t:typeof r=="function"?r:void 0;return this._write(e,s,a),true}setDefaultEncoding(e){return this}end(e,t,r){const s=typeof e=="function"?e:typeof t=="function"?t:typeof r=="function"?r:void 0;if(this.writableEnded)return s&&s(),this;const a=e===s?void 0:e;if(a){const u=t===s?void 0:t;this.write(a,u);}return this.writableEnded=true,this.writableFinished=true,this.emit("close"),this.emit("finish"),s&&s(),this}cork(){}uncork(){}destroy(e){return this.destroyed=true,delete this._data,this.removeAllListeners(),this}compose(e,t){throw new Error("Method not implemented.")}[Symbol.asyncDispose](){return Promise.resolve()}};const c=class{allowHalfOpen=true;_destroy;constructor(e=new i$1,t=new l$1){Object.assign(this,e),Object.assign(this,t),this._destroy=m(e._destroy,t._destroy);}};function _(){return Object.assign(c.prototype,i$1.prototype),Object.assign(c.prototype,l$1.prototype),c}function m(...n){return function(...e){for(const t of n)t(...e);}}const g=_();class A extends g{__unenv__={};bufferSize=0;bytesRead=0;bytesWritten=0;connecting=false;destroyed=false;pending=false;localAddress="";localPort=0;remoteAddress="";remoteFamily="";remotePort=0;autoSelectFamilyAttemptedAddresses=[];readyState="readOnly";constructor(e){super();}write(e,t,r){return  false}connect(e,t,r){return this}end(e,t,r){return this}setEncoding(e){return this}pause(){return this}resume(){return this}setTimeout(e,t){return this}setNoDelay(e){return this}setKeepAlive(e,t){return this}address(){return {}}unref(){return this}ref(){return this}destroySoon(){this.destroy();}resetAndDestroy(){const e=new Error("ERR_SOCKET_CLOSED");return e.code="ERR_SOCKET_CLOSED",this.destroy(e),this}}class y extends i$1{aborted=false;httpVersion="1.1";httpVersionMajor=1;httpVersionMinor=1;complete=true;connection;socket;headers={};trailers={};method="GET";url="/";statusCode=200;statusMessage="";closed=false;errored=null;readable=false;constructor(e){super(),this.socket=this.connection=e||new A;}get rawHeaders(){const e=this.headers,t=[];for(const r in e)if(Array.isArray(e[r]))for(const s of e[r])t.push(r,s);else t.push(r,e[r]);return t}get rawTrailers(){return []}setTimeout(e,t){return this}get headersDistinct(){return p(this.headers)}get trailersDistinct(){return p(this.trailers)}}function p(n){const e={};for(const[t,r]of Object.entries(n))t&&(e[t]=(Array.isArray(r)?r:[r]).filter(Boolean));return e}class w extends l$1{statusCode=200;statusMessage="";upgrading=false;chunkedEncoding=false;shouldKeepAlive=false;useChunkedEncodingByDefault=false;sendDate=false;finished=false;headersSent=false;strictContentLength=false;connection=null;socket=null;req;_headers={};constructor(e){super(),this.req=e;}assignSocket(e){e._httpMessage=this,this.socket=e,this.connection=e,this.emit("socket",e),this._flush();}_flush(){this.flushHeaders();}detachSocket(e){}writeContinue(e){}writeHead(e,t,r){e&&(this.statusCode=e),typeof t=="string"&&(this.statusMessage=t,t=void 0);const s=r||t;if(s&&!Array.isArray(s))for(const a in s)this.setHeader(a,s[a]);return this.headersSent=true,this}writeProcessing(){}setTimeout(e,t){return this}appendHeader(e,t){e=e.toLowerCase();const r=this._headers[e],s=[...Array.isArray(r)?r:[r],...Array.isArray(t)?t:[t]].filter(Boolean);return this._headers[e]=s.length>1?s:s[0],this}setHeader(e,t){return this._headers[e.toLowerCase()]=t,this}setHeaders(e){for(const[t,r]of Object.entries(e))this.setHeader(t,r);return this}getHeader(e){return this._headers[e.toLowerCase()]}getHeaders(){return this._headers}getHeaderNames(){return Object.keys(this._headers)}hasHeader(e){return e.toLowerCase()in this._headers}removeHeader(e){delete this._headers[e.toLowerCase()];}addTrailers(e){}flushHeaders(){}writeEarlyHints(e,t){typeof t=="function"&&t();}}const E=(()=>{const n=function(){};return n.prototype=Object.create(null),n})();function R(n={}){const e=new E,t=Array.isArray(n)||H(n)?n:Object.entries(n);for(const[r,s]of t)if(s){if(e[r]===void 0){e[r]=s;continue}e[r]=[...Array.isArray(e[r])?e[r]:[e[r]],...Array.isArray(s)?s:[s]];}return e}function H(n){return typeof n?.entries=="function"}function v(n={}){if(n instanceof Headers)return n;const e=new Headers;for(const[t,r]of Object.entries(n))if(r!==void 0){if(Array.isArray(r)){for(const s of r)e.append(t,String(s));continue}e.set(t,String(r));}return e}const S=new Set([101,204,205,304]);async function b(n,e){const t=new y,r=new w(t);t.url=e.url?.toString()||"/";let s;if(!t.url.startsWith("/")){const d=new URL(t.url);s=d.host,t.url=d.pathname+d.search+d.hash;}t.method=e.method||"GET",t.headers=R(e.headers||{}),t.headers.host||(t.headers.host=e.host||s||"localhost"),t.connection.encrypted=t.connection.encrypted||e.protocol==="https",t.body=e.body||null,t.__unenv__=e.context,await n(t,r);let a=r._data;(S.has(r.statusCode)||t.method.toUpperCase()==="HEAD")&&(a=null,delete r._headers["content-length"]);const u={status:r.statusCode,statusText:r.statusMessage,headers:r._headers,body:a};return t.destroy(),r.destroy(),u}async function C(n,e,t={}){try{const r=await b(n,{url:e,...t});return new Response(r.body,{status:r.status,statusText:r.statusText,headers:v(r.headers)})}catch(r){return new Response(r.toString(),{status:Number.parseInt(r.statusCode||r.code)||500,statusText:r.statusText})}}
 
 function hasProp(obj, prop) {
   try {
@@ -803,10 +753,6 @@ function sendError(event, error, debug) {
 }
 function isError(input) {
   return input?.constructor?.__h3_error__ === true;
-}
-
-function getQuery(event) {
-  return getQuery$1(event.path || "");
 }
 function isMethod(event, expected, allowHead) {
   if (typeof expected === "string") {
@@ -1121,9 +1067,6 @@ function setResponseStatus(event, code, text) {
 function getResponseStatus(event) {
   return event.node.res.statusCode;
 }
-function getResponseStatusText(event) {
-  return event.node.res.statusMessage;
-}
 function defaultContentType(event, type) {
   if (type && event.node.res.statusCode !== 304 && !event.node.res.getHeader("content-type")) {
     event.node.res.setHeader("content-type", type);
@@ -1228,6 +1171,50 @@ function sendStream(event, stream) {
     });
   }
   throw new Error("[h3] Invalid or incompatible stream provided.");
+}
+const noop = () => {
+};
+function writeEarlyHints(event, hints, cb = noop) {
+  if (!event.node.res.socket) {
+    cb();
+    return;
+  }
+  if (typeof hints === "string" || Array.isArray(hints)) {
+    hints = { link: hints };
+  }
+  if (hints.link) {
+    hints.link = Array.isArray(hints.link) ? hints.link : hints.link.split(",");
+  }
+  const headers = Object.entries(hints).map(
+    (e) => [e[0].toLowerCase(), e[1]]
+  );
+  if (headers.length === 0) {
+    cb();
+    return;
+  }
+  let hint = "HTTP/1.1 103 Early Hints";
+  if (hints.link) {
+    hint += `\r
+Link: ${hints.link.join(", ")}`;
+  }
+  for (const [header, value] of headers) {
+    if (header === "link") {
+      continue;
+    }
+    hint += `\r
+${header}: ${value}`;
+  }
+  if (event.node.res.socket) {
+    event.node.res.socket.write(
+      `${hint}\r
+\r
+`,
+      "utf8",
+      cb
+    );
+  } else {
+    cb();
+  }
 }
 function sendWebResponse(event, response) {
   for (const [key, value] of response.headers) {
@@ -2177,7 +2164,7 @@ function createHooks() {
   return new Hookable();
 }
 
-const s$1=globalThis.Headers,i=globalThis.AbortController,l=globalThis.fetch||(()=>{throw new Error("[node-fetch-native] Failed to fetch: `globalThis.fetch` is not available!")});
+const s=globalThis.Headers,i=globalThis.AbortController,l=globalThis.fetch||(()=>{throw new Error("[node-fetch-native] Failed to fetch: `globalThis.fetch` is not available!")});
 
 class FetchError extends Error {
   constructor(message, opts) {
@@ -2530,8 +2517,8 @@ function createNodeFetch() {
     return l;
   }
   const agentOptions = { keepAlive: true };
-  const httpAgent = new http.Agent(agentOptions);
-  const httpsAgent = new https.Agent(agentOptions);
+  const httpAgent = new Bt.Agent(agentOptions);
+  const httpsAgent = new zs.Agent(agentOptions);
   const nodeFetchOptions = {
     agent(parsedURL) {
       return parsedURL.protocol === "http:" ? httpAgent : httpsAgent;
@@ -2542,10 +2529,9 @@ function createNodeFetch() {
   };
 }
 const fetch = globalThis.fetch ? (...args) => globalThis.fetch(...args) : createNodeFetch();
-const Headers$1 = globalThis.Headers || s$1;
-const AbortController = globalThis.AbortController || i;
-const ofetch = createFetch({ fetch, Headers: Headers$1, AbortController });
-const $fetch = ofetch;
+const Headers$1 = globalThis.Headers || s;
+const AbortController$1 = globalThis.AbortController || i;
+createFetch({ fetch, Headers: Headers$1, AbortController: AbortController$1 });
 
 function wrapToPromise(value) {
   if (!value || typeof value.then !== "function") {
@@ -2632,23 +2618,41 @@ const storageKeyProperties = [
   "mount",
   "unmount"
 ];
+const nonItemKeyProperties = /* @__PURE__ */ new Set([
+  "getKeys",
+  "clear",
+  "mount",
+  "unmount"
+]);
 function prefixStorage(storage, base) {
+  if (base?.includes("?")) {
+    throw new Error(`[unstorage] Invalid base: ${JSON.stringify(base)}`);
+  }
   base = normalizeBaseKey(base);
   if (!base) {
     return storage;
   }
+  const itemKey = (key) => {
+    if (!normalizeKey$1(key)) {
+      throw new Error(`[unstorage] Invalid key: ${JSON.stringify(key)}`);
+    }
+    return base + key;
+  };
   const nsStorage = { ...storage };
   for (const property of storageKeyProperties) {
-    nsStorage[property] = (key = "", ...args) => (
+    nsStorage[property] = nonItemKeyProperties.has(property) ? (key = "", ...args) => (
       // @ts-ignore
       storage[property](base + key, ...args)
+    ) : async (key = "", ...args) => (
+      // @ts-ignore
+      storage[property](itemKey(key), ...args)
     );
   }
   nsStorage.getKeys = (key = "", ...arguments_) => storage.getKeys(base + key, ...arguments_).then((keys) => keys.map((key2) => key2.slice(base.length)));
   nsStorage.keys = nsStorage.getKeys;
   nsStorage.getItems = async (items, commonOptions) => {
     const prefixedItems = items.map(
-      (item) => typeof item === "string" ? base + item : { ...item, key: base + item.key }
+      (item) => typeof item === "string" ? itemKey(item) : { ...item, key: itemKey(item.key) }
     );
     const results = await storage.getItems(prefixedItems, commonOptions);
     return results.map((entry) => ({
@@ -2658,7 +2662,7 @@ function prefixStorage(storage, base) {
   };
   nsStorage.setItems = async (items, commonOptions) => {
     const prefixedItems = items.map((item) => ({
-      key: base + item.key,
+      key: itemKey(item.key),
       value: item.value,
       options: item.options
     }));
@@ -2671,6 +2675,9 @@ function normalizeKey$1(key) {
     return "";
   }
   return key.split("?")[0]?.replace(/[/\\]/g, ":").replace(/:+/g, ":").replace(/^:|:$/g, "") || "";
+}
+function hasDotSegment(key) {
+  return key.split(":").some((segment) => segment === "." || segment === "..");
 }
 function joinKeys(...keys) {
   return normalizeKey$1(keys.join(":"));
@@ -2746,6 +2753,20 @@ function createStorage(options = {}) {
     watchListeners: [],
     unwatch: {}
   };
+  const normalizeItemKey = (key) => {
+    const normalizedKey = normalizeKey$1(key);
+    if (!normalizedKey || hasDotSegment(normalizedKey)) {
+      throw new Error(`[unstorage] Invalid key: ${JSON.stringify(key)}`);
+    }
+    return normalizedKey;
+  };
+  const normalizeBase = (base) => {
+    const normalizedBase = normalizeBaseKey(base);
+    if (hasDotSegment(normalizedBase)) {
+      throw new Error(`[unstorage] Invalid base: ${JSON.stringify(base)}`);
+    }
+    return normalizedBase;
+  };
   const getMount = (key) => {
     for (const base of context.mountpoints) {
       if (key.startsWith(base)) {
@@ -2819,7 +2840,7 @@ function createStorage(options = {}) {
     };
     for (const item of items) {
       const isStringItem = typeof item === "string";
-      const key = normalizeKey$1(isStringItem ? item : item.key);
+      const key = normalizeItemKey(isStringItem ? item : item.key);
       const value = isStringItem ? void 0 : item.value;
       const options2 = isStringItem || !item.options ? commonOptions : { ...commonOptions, ...item.options };
       const mount = getMount(key);
@@ -2836,19 +2857,19 @@ function createStorage(options = {}) {
   };
   const storage = {
     // Item
-    hasItem(key, opts = {}) {
-      key = normalizeKey$1(key);
+    async hasItem(key, opts = {}) {
+      key = normalizeItemKey(key);
       const { relativeKey, driver } = getMount(key);
       return asyncCall(driver.hasItem, relativeKey, opts);
     },
-    getItem(key, opts = {}) {
-      key = normalizeKey$1(key);
+    async getItem(key, opts = {}) {
+      key = normalizeItemKey(key);
       const { relativeKey, driver } = getMount(key);
       return asyncCall(driver.getItem, relativeKey, opts).then(
         (value) => destr(value)
       );
     },
-    getItems(items, commonOptions = {}) {
+    async getItems(items, commonOptions = {}) {
       return runBatch(items, commonOptions, (batch) => {
         if (batch.driver.getItems) {
           return asyncCall(
@@ -2879,8 +2900,8 @@ function createStorage(options = {}) {
         );
       });
     },
-    getItemRaw(key, opts = {}) {
-      key = normalizeKey$1(key);
+    async getItemRaw(key, opts = {}) {
+      key = normalizeItemKey(key);
       const { relativeKey, driver } = getMount(key);
       if (driver.getItemRaw) {
         return asyncCall(driver.getItemRaw, relativeKey, opts);
@@ -2893,7 +2914,7 @@ function createStorage(options = {}) {
       if (value === void 0) {
         return storage.removeItem(key);
       }
-      key = normalizeKey$1(key);
+      key = normalizeItemKey(key);
       const { relativeKey, driver } = getMount(key);
       if (!driver.setItem) {
         return;
@@ -2935,7 +2956,7 @@ function createStorage(options = {}) {
       if (value === void 0) {
         return storage.removeItem(key, opts);
       }
-      key = normalizeKey$1(key);
+      key = normalizeItemKey(key);
       const { relativeKey, driver } = getMount(key);
       if (driver.setItemRaw) {
         await asyncCall(driver.setItemRaw, relativeKey, value, opts);
@@ -2952,7 +2973,7 @@ function createStorage(options = {}) {
       if (typeof opts === "boolean") {
         opts = { removeMeta: opts };
       }
-      key = normalizeKey$1(key);
+      key = normalizeItemKey(key);
       const { relativeKey, driver } = getMount(key);
       if (!driver.removeItem) {
         return;
@@ -2970,7 +2991,7 @@ function createStorage(options = {}) {
       if (typeof opts === "boolean") {
         opts = { nativeOnly: opts };
       }
-      key = normalizeKey$1(key);
+      key = normalizeItemKey(key);
       const { relativeKey, driver } = getMount(key);
       const meta = /* @__PURE__ */ Object.create(null);
       if (driver.getMeta) {
@@ -2994,15 +3015,15 @@ function createStorage(options = {}) {
       }
       return meta;
     },
-    setMeta(key, value, opts = {}) {
-      return this.setItem(key + "$", value, opts);
+    async setMeta(key, value, opts = {}) {
+      return this.setItem(normalizeItemKey(key) + "$", value, opts);
     },
-    removeMeta(key, opts = {}) {
-      return this.removeItem(key + "$", opts);
+    async removeMeta(key, opts = {}) {
+      return this.removeItem(normalizeItemKey(key) + "$", opts);
     },
     // Keys
     async getKeys(base, opts = {}) {
-      base = normalizeBaseKey(base);
+      base = normalizeBase(base);
       const mounts = getMounts(base, true);
       let maskedMounts = [];
       const allKeys = [];
@@ -3034,7 +3055,7 @@ function createStorage(options = {}) {
     },
     // Utils
     async clear(base, opts = {}) {
-      base = normalizeBaseKey(base);
+      base = normalizeBase(base);
       await Promise.all(
         getMounts(base, false).map(async (m) => {
           if (m.driver.clear) {
@@ -3072,7 +3093,7 @@ function createStorage(options = {}) {
     },
     // Mount
     mount(base, driver) {
-      base = normalizeBaseKey(base);
+      base = normalizeBase(base);
       if (base && context.mounts[base]) {
         throw new Error(`already mounted at ${base}`);
       }
@@ -3199,7 +3220,7 @@ async function writeFile(path, data, encoding) {
   return promises.writeFile(path, data, encoding);
 }
 function readFile(path, encoding) {
-  return promises.readFile(path, encoding).catch(ignoreNotfound);
+  return promises.readFile(path, encoding ?? null).catch(ignoreNotfound);
 }
 function unlink(path) {
   return promises.unlink(path).catch(ignoreNotfound);
@@ -3331,7 +3352,14 @@ function useStorage(base = "") {
   return base ? prefixStorage(storage, base) : storage;
 }
 
-const e=globalThis.process?.getBuiltinModule?.("crypto")?.hash,r="sha256",s="base64url";function digest(t){if(e)return e(r,t,s);const o=createHash(r).update(t);return globalThis.process?.versions?.webcontainer?o.digest().toString(s):o.digest(s)}
+const fastHash = /*@__PURE__*/ (() => globalThis.process?.getBuiltinModule?.("crypto")?.hash)();
+const algorithm = "sha256";
+const encoding = "base64url";
+function digest(data) {
+	if (fastHash) return fastHash(algorithm, data, encoding);
+	const h = createHash(algorithm).update(data);
+	return globalThis.process?.versions?.webcontainer ? h.digest().toString(encoding) : h.digest(encoding);
+}
 
 const Hasher = /* @__PURE__ */ (() => {
   class Hasher2 {
@@ -3524,9 +3552,11 @@ function defaultCacheOptions() {
     maxAge: 1
   };
 }
+const MAX_WRITE_HOLD_MS = 3e4;
 function defineCachedFunction(fn, opts = {}) {
   opts = { ...defaultCacheOptions(), ...opts };
   const pending = {};
+  const heldUntil = /* @__PURE__ */ new WeakMap();
   const group = opts.group || "nitro/functions";
   const name = opts.name || fn.name || "_";
   const integrity = opts.integrity || hash([fn, opts]);
@@ -3549,7 +3579,11 @@ function defineCachedFunction(fn, opts = {}) {
     }
     const expired = shouldInvalidateCache || entry.integrity !== integrity || ttl && Date.now() - (entry.mtime || 0) > ttl || validate(entry) === false;
     const _resolve = async () => {
-      const isPending = pending[key];
+      let isPending = pending[key];
+      if (isPending && heldUntil.has(isPending) && (shouldInvalidateCache || Date.now() > heldUntil.get(isPending))) {
+        delete pending[key];
+        isPending = void 0;
+      }
       if (!isPending) {
         if (entry.value !== void 0 && (opts.staleMaxAge || 0) >= 0 && opts.swr === false) {
           entry.value = void 0;
@@ -3557,31 +3591,61 @@ function defineCachedFunction(fn, opts = {}) {
           entry.mtime = void 0;
           entry.expires = void 0;
         }
-        pending[key] = Promise.resolve(resolver());
+        pending[key] = (async () => resolver())();
       }
+      const current = pending[key];
+      const release = () => {
+        if (pending[key] === current) {
+          delete pending[key];
+        }
+      };
       try {
-        entry.value = await pending[key];
+        entry.value = await current;
       } catch (error) {
         if (!isPending) {
-          delete pending[key];
+          release();
         }
         throw error;
       }
       if (!isPending) {
-        entry.mtime = Date.now();
-        entry.integrity = integrity;
-        delete pending[key];
-        if (validate(entry) !== false) {
-          let setOpts;
-          if (opts.maxAge && !opts.swr) {
-            setOpts = { ttl: opts.maxAge };
+        let isWriting = false;
+        try {
+          entry.mtime = Date.now();
+          entry.integrity = integrity;
+          if (validate(entry) === false) {
+            if (opts._removeStaleOnInvalid?.(entry)) {
+              const promise = useStorage().removeItem(cacheKey).catch((error) => {
+                console.error(`[cache] Cache remove error.`, error);
+                useNitroApp().captureError(error, {
+                  event,
+                  tags: ["cache"]
+                });
+              });
+              if (event?.waitUntil) {
+                event.waitUntil(promise);
+              }
+            }
+          } else {
+            heldUntil.set(
+              current,
+              entry.mtime + Math.min(MAX_WRITE_HOLD_MS, ttl || Infinity)
+            );
+            let setOpts;
+            if (opts.maxAge && !opts.swr) {
+              setOpts = { ttl: opts.maxAge };
+            }
+            const promise = useStorage().setItem(cacheKey, entry, setOpts).catch((error) => {
+              console.error(`[cache] Cache write error.`, error);
+              useNitroApp().captureError(error, { event, tags: ["cache"] });
+            }).finally(release);
+            isWriting = true;
+            if (event?.waitUntil) {
+              event.waitUntil(promise);
+            }
           }
-          const promise = useStorage().setItem(cacheKey, entry, setOpts).catch((error) => {
-            console.error(`[cache] Cache write error.`, error);
-            useNitroApp().captureError(error, { event, tags: ["cache"] });
-          });
-          if (event?.waitUntil) {
-            event.waitUntil(promise);
+        } finally {
+          if (!isWriting) {
+            release();
           }
         }
       }
@@ -3635,9 +3699,10 @@ function defineCachedEventHandler(handler, opts = defaultCacheOptions()) {
   const _opts = {
     ...opts,
     getKey: async (event) => {
+      const _methodSuffix = event.method === "HEAD" ? ":HEAD" : "";
       const customKey = await opts.getKey?.(event);
       if (customKey) {
-        return escapeKey(customKey);
+        return escapeKey(customKey) + _methodSuffix;
       }
       const _path = event.node.req.originalUrl || event.node.req.url || event.path;
       let _pathname;
@@ -3648,7 +3713,7 @@ function defineCachedEventHandler(handler, opts = defaultCacheOptions()) {
       }
       const _hashedPath = `${_pathname}.${hash(_path)}`;
       const _headers = variableHeaderNames.map((header) => [header, event.node.req.headers[header]]).map(([name, value]) => `${escapeKey(name)}.${hash(value)}`);
-      return [_hashedPath, ..._headers].join(":");
+      return [_hashedPath, ..._headers].join(":") + _methodSuffix;
     },
     validate: (entry) => {
       if (!entry.value) {
@@ -3663,152 +3728,172 @@ function defineCachedEventHandler(handler, opts = defaultCacheOptions()) {
       if (entry.value.headers.etag === "undefined" || entry.value.headers["last-modified"] === "undefined") {
         return false;
       }
+      if (!isCacheableResponse(entry.value.headers, variableHeaderNames)) {
+        return false;
+      }
       return true;
     },
+    _removeStaleOnInvalid: (entry) => !!entry.value && !isCacheableResponse(entry.value.headers, variableHeaderNames),
     group: opts.group || "nitro/handlers",
     integrity: opts.integrity || hash([handler, opts])
   };
+  const _resolveResponse = async (incomingEvent) => {
+    const variableHeaders = {};
+    for (const header of variableHeaderNames) {
+      const value = incomingEvent.node.req.headers[header];
+      if (value !== void 0) {
+        variableHeaders[header] = value;
+      }
+    }
+    const reqProxy = cloneWithProxy(incomingEvent.node.req, {
+      headers: variableHeaders
+    });
+    const resHeaders = {};
+    let _resSendBody;
+    const resProxy = cloneWithProxy(incomingEvent.node.res, {
+      statusCode: 200,
+      writableEnded: false,
+      writableFinished: false,
+      headersSent: false,
+      closed: false,
+      getHeader(name) {
+        return resHeaders[name];
+      },
+      setHeader(name, value) {
+        resHeaders[name] = value;
+        return this;
+      },
+      getHeaderNames() {
+        return Object.keys(resHeaders);
+      },
+      hasHeader(name) {
+        return name in resHeaders;
+      },
+      removeHeader(name) {
+        delete resHeaders[name];
+      },
+      appendHeader(name, value) {
+        const values = [resHeaders[name], value].flat().filter((v) => v !== void 0).map(String);
+        resHeaders[name] = values.length === 1 ? values[0] : values;
+        return this;
+      },
+      getHeaders() {
+        return resHeaders;
+      },
+      end(chunk, arg2, arg3) {
+        if (typeof chunk === "string") {
+          _resSendBody = chunk;
+        }
+        if (typeof arg2 === "function") {
+          arg2();
+        }
+        if (typeof arg3 === "function") {
+          arg3();
+        }
+        return this;
+      },
+      write(chunk, arg2, arg3) {
+        if (typeof chunk === "string") {
+          _resSendBody = chunk;
+        }
+        if (typeof arg2 === "function") {
+          arg2(void 0);
+        }
+        if (typeof arg3 === "function") {
+          arg3();
+        }
+        return true;
+      },
+      writeHead(statusCode, headers2) {
+        this.statusCode = statusCode;
+        if (headers2) {
+          if (Array.isArray(headers2) || typeof headers2 === "string") {
+            throw new TypeError("Raw headers  is not supported.");
+          }
+          for (const header in headers2) {
+            const value = headers2[header];
+            if (value !== void 0) {
+              this.setHeader(header, value);
+            }
+          }
+        }
+        return this;
+      }
+    });
+    const event = createEvent(reqProxy, resProxy);
+    event._path = incomingEvent._path;
+    event.fetch = (url, fetchOptions) => fetchWithEvent(event, url, fetchOptions, {
+      fetch: useNitroApp().localFetch
+    });
+    event.$fetch = (url, fetchOptions) => fetchWithEvent(event, url, fetchOptions, {
+      fetch: globalThis.$fetch
+    });
+    event.waitUntil = incomingEvent.waitUntil;
+    event.context = incomingEvent.context;
+    event.context.cache = {
+      options: _opts
+    };
+    const body = await handler(event) || _resSendBody;
+    const headers = event.node.res.getHeaders();
+    headers.etag = String(headers.Etag || headers.etag || `W/"${hash(body)}"`);
+    headers["last-modified"] = String(
+      headers["Last-Modified"] || headers["last-modified"] || (/* @__PURE__ */ new Date()).toUTCString()
+    );
+    const cacheControl = [];
+    if (!isCacheableResponse(headers, variableHeaderNames)) ; else if (opts.swr) {
+      if (opts.maxAge) {
+        cacheControl.push(`s-maxage=${opts.maxAge}`);
+      }
+      if (opts.staleMaxAge) {
+        cacheControl.push(`stale-while-revalidate=${opts.staleMaxAge}`);
+      } else {
+        cacheControl.push("stale-while-revalidate");
+      }
+    } else if (opts.maxAge) {
+      cacheControl.push(`max-age=${opts.maxAge}`);
+    }
+    if (cacheControl.length > 0) {
+      headers["cache-control"] = cacheControl.join(", ");
+    }
+    const cacheEntry = {
+      code: event.node.res.statusCode,
+      headers,
+      body
+    };
+    responseOrigins.set(cacheEntry, incomingEvent);
+    return cacheEntry;
+  };
   const _cachedHandler = cachedFunction(
-    async (incomingEvent) => {
-      const variableHeaders = {};
-      for (const header of variableHeaderNames) {
-        const value = incomingEvent.node.req.headers[header];
-        if (value !== void 0) {
-          variableHeaders[header] = value;
-        }
-      }
-      const reqProxy = cloneWithProxy(incomingEvent.node.req, {
-        headers: variableHeaders
-      });
-      const resHeaders = {};
-      let _resSendBody;
-      const resProxy = cloneWithProxy(incomingEvent.node.res, {
-        statusCode: 200,
-        writableEnded: false,
-        writableFinished: false,
-        headersSent: false,
-        closed: false,
-        getHeader(name) {
-          return resHeaders[name];
-        },
-        setHeader(name, value) {
-          resHeaders[name] = value;
-          return this;
-        },
-        getHeaderNames() {
-          return Object.keys(resHeaders);
-        },
-        hasHeader(name) {
-          return name in resHeaders;
-        },
-        removeHeader(name) {
-          delete resHeaders[name];
-        },
-        getHeaders() {
-          return resHeaders;
-        },
-        end(chunk, arg2, arg3) {
-          if (typeof chunk === "string") {
-            _resSendBody = chunk;
-          }
-          if (typeof arg2 === "function") {
-            arg2();
-          }
-          if (typeof arg3 === "function") {
-            arg3();
-          }
-          return this;
-        },
-        write(chunk, arg2, arg3) {
-          if (typeof chunk === "string") {
-            _resSendBody = chunk;
-          }
-          if (typeof arg2 === "function") {
-            arg2(void 0);
-          }
-          if (typeof arg3 === "function") {
-            arg3();
-          }
-          return true;
-        },
-        writeHead(statusCode, headers2) {
-          this.statusCode = statusCode;
-          if (headers2) {
-            if (Array.isArray(headers2) || typeof headers2 === "string") {
-              throw new TypeError("Raw headers  is not supported.");
-            }
-            for (const header in headers2) {
-              const value = headers2[header];
-              if (value !== void 0) {
-                this.setHeader(
-                  header,
-                  value
-                );
-              }
-            }
-          }
-          return this;
-        }
-      });
-      const event = createEvent(reqProxy, resProxy);
-      event.fetch = (url, fetchOptions) => fetchWithEvent(event, url, fetchOptions, {
-        fetch: useNitroApp().localFetch
-      });
-      event.$fetch = (url, fetchOptions) => fetchWithEvent(event, url, fetchOptions, {
-        fetch: globalThis.$fetch
-      });
-      event.waitUntil = incomingEvent.waitUntil;
-      event.context = incomingEvent.context;
-      event.context.cache = {
-        options: _opts
-      };
-      const body = await handler(event) || _resSendBody;
-      const headers = event.node.res.getHeaders();
-      headers.etag = String(
-        headers.Etag || headers.etag || `W/"${hash(body)}"`
-      );
-      headers["last-modified"] = String(
-        headers["Last-Modified"] || headers["last-modified"] || (/* @__PURE__ */ new Date()).toUTCString()
-      );
-      const cacheControl = [];
-      if (opts.swr) {
-        if (opts.maxAge) {
-          cacheControl.push(`s-maxage=${opts.maxAge}`);
-        }
-        if (opts.staleMaxAge) {
-          cacheControl.push(`stale-while-revalidate=${opts.staleMaxAge}`);
-        } else {
-          cacheControl.push("stale-while-revalidate");
-        }
-      } else if (opts.maxAge) {
-        cacheControl.push(`max-age=${opts.maxAge}`);
-      }
-      if (cacheControl.length > 0) {
-        headers["cache-control"] = cacheControl.join(", ");
-      }
-      const cacheEntry = {
-        code: event.node.res.statusCode,
-        headers,
-        body
-      };
-      return cacheEntry;
-    },
+    // Anonymous wrapper keeps the default cache name (`fn.name` fallback) unchanged
+    (event) => _resolveResponse(event),
     _opts
   );
   return defineEventHandler(async (event) => {
+    if (event.method !== "GET" && event.method !== "HEAD" || event.node.req.headers.range !== void 0) {
+      return handler(event);
+    }
     if (opts.headersOnly) {
       if (handleCacheHeaders(event, { maxAge: opts.maxAge })) {
         return;
       }
       return handler(event);
     }
-    const response = await _cachedHandler(
+    let response = await _cachedHandler(
       event
     );
+    let isCacheable = isCacheableResponse(
+      response.headers,
+      variableHeaderNames
+    );
+    if (!isCacheable && responseOrigins.get(response) !== event) {
+      response = await _resolveResponse(event);
+      isCacheable = isCacheableResponse(response.headers, variableHeaderNames);
+    }
     if (event.node.res.headersSent || event.node.res.writableEnded) {
       return response.body;
     }
-    if (handleCacheHeaders(event, {
+    const isOrigin = responseOrigins.get(response) === event;
+    if (isCacheable && handleCacheHeaders(event, {
       modifiedTime: new Date(response.headers["last-modified"]),
       etag: response.headers.etag,
       maxAge: opts.maxAge
@@ -3818,11 +3903,13 @@ function defineCachedEventHandler(handler, opts = defaultCacheOptions()) {
     event.node.res.statusCode = response.code;
     for (const name in response.headers) {
       const value = response.headers[name];
-      if (name === "set-cookie") {
-        event.node.res.appendHeader(
-          name,
-          splitCookiesString(value)
-        );
+      if (name.toLowerCase() === "set-cookie") {
+        if (isOrigin && value !== void 0) {
+          event.node.res.appendHeader(
+            name,
+            splitCookiesString(value)
+          );
+        }
       } else {
         if (value !== void 0) {
           event.node.res.setHeader(name, value);
@@ -3831,6 +3918,42 @@ function defineCachedEventHandler(handler, opts = defaultCacheOptions()) {
     }
     return response.body;
   });
+}
+const responseOrigins = /* @__PURE__ */ new WeakMap();
+function getHeaderValue(headers, name) {
+  const values = [];
+  for (const key in headers) {
+    if (key.toLowerCase() === name) {
+      const value = headers[key];
+      if (value !== void 0) {
+        values.push(Array.isArray(value) ? value.join(", ") : String(value));
+      }
+    }
+  }
+  return values.length > 0 ? values.join(", ") : void 0;
+}
+const VARY_IGNORED_HEADERS = /* @__PURE__ */ new Set(["accept-encoding"]);
+function isCacheableResponse(headers, variableHeaderNames) {
+  if (getHeaderValue(headers, "set-cookie") !== void 0) {
+    return false;
+  }
+  const cacheControl = getHeaderValue(headers, "cache-control");
+  if (cacheControl && /(?:^|[\s,])(?:private|no-store|no-cache)(?:$|[\s,=])/i.test(cacheControl)) {
+    return false;
+  }
+  const vary = getHeaderValue(headers, "vary");
+  if (vary) {
+    for (const _name of vary.split(",")) {
+      const name = _name.trim().toLowerCase();
+      if (!name || VARY_IGNORED_HEADERS.has(name)) {
+        continue;
+      }
+      if (name === "*" || !variableHeaderNames.includes(name)) {
+        return false;
+      }
+    }
+  }
+  return true;
 }
 function cloneWithProxy(obj, overrides) {
   return new Proxy(obj, {
@@ -3933,9 +4056,7 @@ function klona(x) {
 	return x;
 }
 
-const inlineAppConfig = {
-  "nuxt": {}
-};
+const inlineAppConfig = {};
 
 
 
@@ -3996,8 +4117,20 @@ function snakeCase(str) {
   return kebabCase(str || "", "_");
 }
 
+const envKeys = /* @__PURE__ */ new Map();
+const MAX_ENV_KEYS = 5e3;
+function toEnvKey(key) {
+  let envKey = envKeys.get(key);
+  if (envKey === void 0) {
+    envKey = snakeCase(key).toUpperCase();
+    if (envKeys.size < MAX_ENV_KEYS) {
+      envKeys.set(key, envKey);
+    }
+  }
+  return envKey;
+}
 function getEnv(key, opts) {
-  const envKey = snakeCase(key).toUpperCase();
+  const envKey = toEnvKey(key);
   return destr(
     process.env[opts.prefix + envKey] ?? process.env[opts.altPrefix + envKey]
   );
@@ -4037,7 +4170,7 @@ function _expandFromEnv(value) {
 const _inlineRuntimeConfig = {
   "app": {
     "baseURL": "/",
-    "buildId": "114f29c5-2da3-4c72-94b4-4a470d3dc856",
+    "buildId": "57336680-58d4-4f9f-8bce-427816d3a285",
     "buildAssetsDir": "/_nuxt/",
     "cdnURL": ""
   },
@@ -4064,6 +4197,7 @@ const _inlineRuntimeConfig = {
       }
     }
   },
+  "appSecret": "",
   "public": {}
 };
 const envOptions = {
@@ -4211,65 +4345,163 @@ getContext("nitro-app", {
   AsyncLocalStorage: void 0
 });
 
-function isPathInScope(pathname, base) {
-  let canonical;
-  try {
-    const pre = pathname.replace(/%2f/gi, "/").replace(/%5c/gi, "\\");
-    canonical = new URL(pre, "http://_").pathname;
-  } catch {
-    return false;
+const MAX_DECODE_PASSES = 8;
+const PERCENT_ESCAPE_RE = /%([\da-f]{2})/gi;
+const HAS_PERCENT_ESCAPE_RE = /%[\da-f]{2}/i;
+function canonicalizePath(pathname) {
+  let path = pathname;
+  for (let pass = 0; HAS_PERCENT_ESCAPE_RE.test(path); pass++) {
+    if (pass >= MAX_DECODE_PASSES) {
+      return void 0;
+    }
+    path = path.replace(
+      PERCENT_ESCAPE_RE,
+      (_, hex) => String.fromCharCode(Number.parseInt(hex, 16))
+    );
   }
-  return !base || canonical === base || canonical.startsWith(base + "/");
+  const segments = [];
+  for (const segment of path.replace(/\\/g, "/").split("/")) {
+    if (segment === "" || segment === ".") {
+      continue;
+    }
+    if (segment === "..") {
+      segments.pop();
+      continue;
+    }
+    segments.push(segment);
+  }
+  return "/" + segments.join("/");
+}
+function whatwgPathname(pathname) {
+  try {
+    return new URL(pathname, "http://_").pathname;
+  } catch {
+    return void 0;
+  }
+}
+const READINGS = [
+  (p) => canonicalizePath(p),
+  (p) => {
+    const whatwg = whatwgPathname(p);
+    return whatwg === void 0 ? void 0 : canonicalizePath(whatwg);
+  }
+];
+function getPathReadings(pathname) {
+  return [.../* @__PURE__ */ new Set([pathname, ...READINGS.map((read) => read(pathname))])];
+}
+function isPathInScope(pathname, base) {
+  if (!base || base === "/") {
+    return true;
+  }
+  for (const read of READINGS) {
+    const canonicalBase = read(base);
+    const canonical = read(pathname);
+    if (canonicalBase === void 0 || canonical === void 0) {
+      return false;
+    }
+    if (canonicalBase === "/") {
+      continue;
+    }
+    if (canonical !== canonicalBase && !canonical.startsWith(canonicalBase + "/")) {
+      return false;
+    }
+  }
+  return true;
+}
+function isTargetInScope(target, targetBase) {
+  return isPathInScope(
+    parseURL(target).pathname || "/",
+    parseURL(targetBase).pathname || ""
+  );
+}
+const LEADING_SEPARATORS_RE = (
+  // eslint-disable-next-line no-control-regex
+  /^(?:[\u0000-\u0020/\\]|%(?:2f|5c|[01][\da-f]|20))+/i
+);
+function normalizeRedirectPath(path) {
+  return path.replace(LEADING_SEPARATORS_RE, "/");
+}
+function resolveRedirectTarget(path, to, stripBase) {
+  if (!to.endsWith("/**")) {
+    return path.includes("?") ? withQuery(to, getQuery(path)) : to;
+  }
+  let targetPath = path;
+  if (stripBase) {
+    if (!isPathInScope(path.split("?")[0], stripBase)) {
+      return void 0;
+    }
+    targetPath = withoutBase(targetPath, stripBase);
+  }
+  targetPath = normalizeRedirectPath(targetPath);
+  const targetBase = to.slice(0, -3);
+  if (targetBase && targetBase !== "/" && !isPathInScope(joinURL("/_", targetPath.split("?")[0]), "/_")) {
+    return void 0;
+  }
+  let target = joinURL(targetBase, targetPath);
+  if (!targetBase || targetBase === "/") {
+    target = normalizeRedirectPath(target);
+    if (!target.startsWith("/")) {
+      target = "/" + target;
+    }
+  }
+  if (!isTargetInScope(target, targetBase)) {
+    return void 0;
+  }
+  return target;
 }
 
 const config = useRuntimeConfig();
 const _routeRulesMatcher = toRouteMatcher(
   createRouter$1({ routes: config.nitro.routeRules })
 );
+const _caseInsensitiveMatcher = toRouteMatcher(
+  createRouter$1({
+    routes: createCaseInsensitiveRoutes(config.nitro.routeRules)
+  })
+);
+function createCaseInsensitiveRoutes(routeRules = {}) {
+  const routes = {};
+  for (const [key, rules] of Object.entries(routeRules)) {
+    const route = routes[key.toLowerCase()] ||= {};
+    for (const rule of ["cache", "isr"]) {
+      if (rules[rule] !== void 0 && route[rule] !== false) {
+        route[rule] = rules[rule];
+      }
+    }
+  }
+  return routes;
+}
 function createRouteRulesHandler(ctx) {
   return eventHandler((event) => {
-    const routeRules = getRouteRules(event);
+    const routeRules = getRouteRules$1(event);
     if (routeRules.headers) {
       setHeaders(event, routeRules.headers);
+      if (Object.keys(routeRules.headers).some(
+        (name) => name.toLowerCase() === "cache-control"
+      )) {
+        event.context._nitro.routeRulesCacheControl = getResponseHeader(
+          event,
+          "cache-control"
+        );
+      }
     }
     if (routeRules.redirect) {
-      let target = routeRules.redirect.to;
-      if (target.endsWith("/**")) {
-        let targetPath = event.path;
-        const strpBase = routeRules.redirect._redirectStripBase;
-        if (strpBase) {
-          if (!isPathInScope(event.path.split("?")[0], strpBase)) {
-            throw createError$1({ statusCode: 400 });
-          }
-          targetPath = withoutBase(targetPath, strpBase);
-        } else if (targetPath.startsWith("//")) {
-          targetPath = targetPath.replace(/^\/+/, "/");
-        }
-        target = joinURL(target.slice(0, -3), targetPath);
-      } else if (event.path.includes("?")) {
-        const query = getQuery$1(event.path);
-        target = withQuery(target, query);
+      const target = resolveRedirectTarget(
+        event.path,
+        routeRules.redirect.to,
+        routeRules.redirect._redirectStripBase
+      );
+      if (target === void 0) {
+        throw createError$1({ statusCode: 400 });
       }
       return sendRedirect(event, target, routeRules.redirect.statusCode);
     }
     if (routeRules.proxy) {
-      let target = routeRules.proxy.to;
-      if (target.endsWith("/**")) {
-        let targetPath = event.path;
-        const strpBase = routeRules.proxy._proxyStripBase;
-        if (strpBase) {
-          if (!isPathInScope(event.path.split("?")[0], strpBase)) {
-            throw createError$1({ statusCode: 400 });
-          }
-          targetPath = withoutBase(targetPath, strpBase);
-        } else if (targetPath.startsWith("//")) {
-          targetPath = targetPath.replace(/^\/+/, "/");
-        }
-        target = joinURL(target.slice(0, -3), targetPath);
-      } else if (event.path.includes("?")) {
-        const query = getQuery$1(event.path);
-        target = withQuery(target, query);
-      }
+      const target = resolveRuleTarget(
+        event,
+        routeRules.proxy.to,
+        routeRules.proxy._proxyStripBase
+      );
       return proxyRequest(event, target, {
         fetch: ctx.localFetch,
         ...routeRules.proxy
@@ -4277,14 +4509,68 @@ function createRouteRulesHandler(ctx) {
     }
   });
 }
-function getRouteRules(event) {
+function resolveRuleTarget(event, to, stripBase) {
+  if (!to.endsWith("/**")) {
+    if (event.path.includes("?")) {
+      return withQuery(to, getQuery(event.path));
+    }
+    return to;
+  }
+  const targetBase = to.slice(0, -3);
+  let targetPath = event.path;
+  if (stripBase) {
+    if (!isPathInScope(event.path.split("?")[0], stripBase)) {
+      throw createError$1({ statusCode: 400 });
+    }
+    targetPath = withoutBase(targetPath, stripBase);
+  } else if (targetPath.startsWith("//")) {
+    targetPath = targetPath.replace(/^\/+/, "/");
+  }
+  const target = joinURL(targetBase, targetPath);
+  if (!isTargetInScope(target, targetBase)) {
+    throw createError$1({ statusCode: 400 });
+  }
+  return target;
+}
+function getRouteRulesPath(event) {
+  event.context._nitro = event.context._nitro || {};
+  if (event.context._nitro.routeRulesPath === void 0) {
+    event.context._nitro.routeRulesPath = withoutBase(
+      event.path.split("?")[0],
+      useRuntimeConfig().app.baseURL
+    );
+  }
+  return event.context._nitro.routeRulesPath;
+}
+function getRouteRules$1(event) {
   event.context._nitro = event.context._nitro || {};
   if (!event.context._nitro.routeRules) {
     event.context._nitro.routeRules = getRouteRulesForPath(
-      withoutBase(event.path.split("?")[0], useRuntimeConfig().app.baseURL)
+      getRouteRulesPath(event)
     );
   }
   return event.context._nitro.routeRules;
+}
+function getRouteCacheRule(event) {
+  const cache = getRouteRules$1(event).cache;
+  if (!cache || isRouteRuleDisabled(getRouteRulesPath(event), "cache")) {
+    return void 0;
+  }
+  return cache;
+}
+function isRouteRuleDisabled(path, rule) {
+  for (const reading of getPathReadings(path)) {
+    if (reading === void 0 || getRouteRulesForPath(reading)[rule] === false || _getCaseInsensitiveRules(reading)[rule] === false) {
+      return true;
+    }
+  }
+  return false;
+}
+function _getCaseInsensitiveRules(path) {
+  return defu(
+    {},
+    ..._caseInsensitiveMatcher.matchAll(path.toLowerCase()).reverse()
+  );
 }
 function getRouteRulesForPath(path) {
   return defu({}, ..._routeRulesMatcher.matchAll(path).reverse());
@@ -4334,7 +4620,59 @@ function normalizeCookieHeaders(headers) {
   return outgoingHeaders;
 }
 
-//#region src/runtime/utils/error.ts
+const headSymbol = "usehead";
+function installHead(app, head) {
+  app.config.globalProperties.$unhead = app.config.globalProperties.$head = head;
+  app.provide(headSymbol, head);
+}
+// @__NO_SIDE_EFFECTS__
+function vueInstall(head) {
+  return (app) => installHead(app, head);
+}
+
+const VueResolver = /* @__PURE__ */ Object.assign(
+  // unref reads a ref and returns anything else as it is, functions included;
+  // Vue refs are always non-null objects, so skip unref for primitives and functions
+  (_, value) => typeof value === "object" && value !== null ? unref(value) : value,
+  // identity for plain non-reactive values, so SSR init entries keep
+  // their precomputed fast path (see unhead/server createHead)
+  { _static: true }
+);
+
+// @__NO_SIDE_EFFECTS__
+function createHead(options = {}) {
+  const head = createHead$1({
+    ...options,
+    propResolvers: [VueResolver]
+  });
+  head.install = vueInstall(head);
+  return head;
+}
+
+const legacyPlugins = [DeprecationsPlugin, PromisesPlugin, TemplateParamsPlugin, AliasSortingPlugin];
+
+const unheadOptions = {
+  disableDefaults: true,
+  plugins: legacyPlugins,
+};
+
+const renderSSRHeadOptions = {"omitLineBreaks":true};
+const appComponentHead = [];
+
+const NUXT_PRERENDER_NO_SSR_ROUTES = ["/index.html","/200.html","/404.html"];
+const NUXT_NO_SCRIPTS_PATTERNS = [];
+const NUXT_PAGE_PATTERNS = [];
+const NUXT_SSR_STREAMING = false;
+const appHead = {"meta":[{"name":"viewport","content":"width=device-width, initial-scale=1"},{"charset":"utf-8"}],"link":[],"style":[],"script":[],"noscript":[]};
+const appRootTag = "div";
+const appRootAttrs = {"id":"__nuxt"};
+const appTeleportTag = "div";
+const appTeleportAttrs = {"id":"teleports"};
+const appSpaLoaderTag = "div";
+const appSpaLoaderAttrs = {"id":"__nuxt-loader"};
+const appId = "nuxt-app";
+
+// src/runtime/utils/error.ts
 /**
 * Nitro internal functions extracted from https://github.com/nitrojs/nitro/blob/v2/src/runtime/internal/utils.ts
 */
@@ -4347,13 +4685,344 @@ function hasReqHeader(event, name, includes) {
 	return !!(value && typeof value === "string" && value.toLowerCase().includes(includes));
 }
 
-//#region src/runtime/handlers/error.ts
+// src/runtime/utils/event.ts
+const ENC_PIPE_RE = /%7C/g;
+const ENC_BRACKET_OPEN_RE = /%5B/g;
+const ENC_BRACKET_CLOSE_RE = /%5D/g;
+const ENC_ENC_SLASH_RE = /%252F/gi;
+const HASH_RE = /#/g;
+const QUESTION_MARK_RE = /\?/g;
+const DOT_SEGMENT_RE = /(?:^|\/)\.{1,2}(?:\/|$)/;
+function encodeEventPath(path) {
+	const queryIndex = path.indexOf("?");
+	if (queryIndex === -1) return encodeVueRouterPath(path);
+	return encodeVueRouterPath(path.slice(0, queryIndex)) + path.slice(queryIndex);
+}
+function encodeVueRouterPath(path) {
+	return encodeURI(path).replace(ENC_PIPE_RE, "|").replace(ENC_BRACKET_OPEN_RE, "[").replace(ENC_BRACKET_CLOSE_RE, "]").replace(HASH_RE, "%23").replace(QUESTION_MARK_RE, "%3F").replace(ENC_ENC_SLASH_RE, "%2F");
+}
+/**
+* The response headers of an h3 v1 event, in the shape the renderer writes them in.
+*
+* Backed by the node response rather than a copy of it, so a header the app sets through
+* h3 and a header the renderer sets are the same header, and both are sent.
+*/
+var NodeResponseHeaders = class {
+	res;
+	constructor(res) {
+		this.res = res;
+	}
+	get(name) {
+		const value = this.res.getHeader(name);
+		if (value === void 0) return null;
+		return Array.isArray(value) ? value.join(", ") : String(value);
+	}
+	has(name) {
+		return this.res.hasHeader(name);
+	}
+	set(name, value) {
+		this.res.setHeader(name, value);
+	}
+	append(name, value) {
+		const existing = this.res.getHeader(name);
+		if (existing === void 0) {
+			this.res.setHeader(name, value);
+			return;
+		}
+		this.res.setHeader(name, Array.isArray(existing) ? [...existing, value] : [String(existing), value]);
+	}
+	delete(name) {
+		this.res.removeHeader(name);
+	}
+	getSetCookie() {
+		const value = this.res.getHeader("set-cookie");
+		if (value === void 0) return [];
+		return Array.isArray(value) ? value.map(String) : [String(value)];
+	}
+	*entries() {
+		const headers = this.res.getHeaders();
+		for (const name of Object.keys(headers).sort()) {
+			const value = headers[name];
+			if (value === void 0) continue;
+			if (name === "set-cookie" && Array.isArray(value)) for (const entry of value) yield [name, entry];
+			else yield [name, Array.isArray(value) ? value.join(", ") : String(value)];
+		}
+	}
+	*keys() {
+		for (const [name] of this.entries()) yield name;
+	}
+	*values() {
+		for (const [, value] of this.entries()) yield value;
+	}
+	forEach(callback, thisArg) {
+		for (const [name, value] of this.entries()) callback.call(thisArg, value, name, this);
+	}
+	[Symbol.iterator]() {
+		return this.entries();
+	}
+};
+const WEB_PROPERTIES = /* @__PURE__ */ new Set([
+	"req",
+	"res",
+	"url",
+	"~app"
+]);
+const PAYLOAD_METHODS = /* @__PURE__ */ new Set([
+	"PATCH",
+	"POST",
+	"PUT",
+	"DELETE"
+]);
+const BODY_READ_METHODS = /* @__PURE__ */ new Set([
+	"arrayBuffer",
+	"blob",
+	"bytes",
+	"formData",
+	"json",
+	"text"
+]);
+const RAW_BODY = Symbol.for("h3RawBody");
+const requestBodies = /* @__PURE__ */ new WeakMap();
+/**
+* The request in the web-standard shape, with every read of its body served from the bytes
+* h3 v1 caches on the node request.
+*
+* A body read here and a `readBody(event)` elsewhere in the same request therefore resolve
+* to the same bytes whichever happens first, and reading the request twice - directly, from
+* a clone, or as a stream - resolves the same bytes each time rather than the second read
+* finding a stream the first has drained.
+*/
+function toWebRequest(event) {
+	const existing = event.web?.request;
+	if (existing) return existing;
+	const method = event.method;
+	const url = getRequestURL(event, { xForwardedProto: false });
+	if (!PAYLOAD_METHODS.has(method)) return new Request(url, {
+		method,
+		headers: event.headers,
+		signal: toRequestSignal(event)
+	});
+	const request = new Request(url, {
+		method,
+		headers: event.headers,
+		body: getRequestBody(event).stream(),
+		signal: toRequestSignal(event),
+		duplex: "half"
+	});
+	const copy = () => getRequestBody(event).read().then((body) => new Response(body, { headers: request.headers }));
+	const buffered = new Proxy(request, { get(target, property) {
+		if (property === "bodyUsed") return false;
+		if (property === "body") return getRequestBody(event).stream();
+		if (property === "clone") return () => buffered;
+		if (typeof property === "string" && BODY_READ_METHODS.has(property)) return () => copy().then((response) => response[property]());
+		const value = Reflect.get(target, property, target);
+		return typeof value === "function" ? value.bind(target) : value;
+	} });
+	return buffered;
+}
+/**
+* Aborts when the client disconnects before the response is finished, the same moment an h3 v1
+* handler would catch with `event.node.req.on('close')`.
+*/
+function toRequestSignal(event) {
+	const controller = new AbortController();
+	const res = event.node?.res;
+	if (typeof res?.once === "function") res.once("close", () => {
+		if (!res.writableFinished) controller.abort();
+	});
+	return controller.signal;
+}
+/**
+* The body of the request, shared by every view of it and by h3's own body helpers.
+*
+* An unread node request is read incrementally, only as far as a read of the body has
+* requested, and the chunks are kept so that later reads resolve the same bytes. A body h3
+* has already read, or one the request carries in memory, is served from h3.
+*/
+function getRequestBody(event) {
+	const req = event.node.req;
+	let body = requestBodies.get(req);
+	if (!body) {
+		const hasBody = Number.parseInt(req.headers["content-length"] || "") || /\bchunked\b/i.test(String(req.headers["transfer-encoding"] ?? ""));
+		const readByH3 = event._requestBody || req[RAW_BODY] || req.rawBody || req.body;
+		body = hasBody && !readByH3 ? toIncrementalBody(req) : toRawBody(event);
+		requestBodies.set(req, body);
+	}
+	return body;
+}
+function toRawBody(event) {
+	const read = () => readRawBody(event, false).then((body) => body ? new Uint8Array(body) : /* @__PURE__ */ new Uint8Array());
+	return {
+		read,
+		stream: () => new ReadableStream({ async pull(controller) {
+			const body = await read();
+			if (body.byteLength) controller.enqueue(body);
+			controller.close();
+		} }, { highWaterMark: 0 })
+	};
+}
+function toIncrementalBody(req) {
+	const chunks = [];
+	let source;
+	let done = false;
+	let pending;
+	const readChunk = () => pending ??= (source ??= req[Symbol.asyncIterator]()).next().then((result) => {
+		if (result.done) done = true;
+		else chunks.push(result.value);
+	}).finally(() => {
+		pending = void 0;
+	});
+	const readAll = async () => {
+		while (!done) await readChunk();
+		return Buffer.concat(chunks);
+	};
+	Object.defineProperty(req, RAW_BODY, {
+		configurable: true,
+		get: readAll
+	});
+	return {
+		read: () => readAll().then((body) => new Uint8Array(body)),
+		stream: () => {
+			let index = 0;
+			return new ReadableStream({ async pull(controller) {
+				while (index >= chunks.length && !done) await readChunk();
+				if (index < chunks.length) controller.enqueue(new Uint8Array(chunks[index++]));
+				else controller.close();
+			} }, { highWaterMark: 0 });
+		}
+	};
+}
+const portableEvents = /* @__PURE__ */ new WeakMap();
+/**
+* The event a `nuxt/server` handler is given, in the web-standard shape.
+*
+* Both shapes are served from one object: `req`, `res`, `url` and `~app` resolve to the web
+* view, everything else to the h3 v1 event, so h3's own helpers work on it too (they read
+* `event.node`, not its deprecated `req`/`res` aliases). Cached per event, with the web view
+* built on first access. `resolveURL` replaces how `url` is derived from the event's path.
+*/
+function toPortableEvent(event, resolveURL) {
+	const cached = portableEvents.get(event);
+	if (cached) return cached;
+	let web;
+	const portable = new Proxy(event, {
+		get(target, property) {
+			if (property === "~portable") return true;
+			return WEB_PROPERTIES.has(property) ? (web ??= toWebView(event, resolveURL))[property] : Reflect.get(target, property, target);
+		},
+		set(target, property, value) {
+			if (property === "url") {
+				(web ??= toWebView(event, resolveURL)).url = value;
+				return true;
+			}
+			return Reflect.set(target, property, value, target);
+		},
+		has(target, property) {
+			return WEB_PROPERTIES.has(property) || Reflect.has(target, property);
+		}
+	});
+	portableEvents.set(event, portable);
+	return portable;
+}
+/**
+* The Nuxt context a request nitro made to itself was fetched with: `node-mock-http` carries
+* it on the mock request rather than in the h3 event's own context. A request that arrives
+* over the network has none, whoever sent it.
+*/
+function getFetchedRequestContext(event) {
+	return event.node.req.__unenv__?.nuxt;
+}
+/**
+* The event the SSR renderer reads, which reaches the h3 v1 event itself through `~app`.
+* Of the Nuxt context a request nitro made to itself was fetched with, only the error render
+* flag carries over.
+*
+* Paths with `.` or `..` segments 404, as `url` would resolve them to a page other than the
+* one `event.path` names.
+*/
+function toRequestEvent(event) {
+	const queryIndex = event.path.indexOf("?");
+	if (DOT_SEGMENT_RE.test(queryIndex === -1 ? event.path : event.path.slice(0, queryIndex))) throw createError$1({
+		statusCode: 404,
+		statusMessage: "Page Not Found"
+	});
+	const requestEvent = toWebView(event);
+	if (getFetchedRequestContext(event)?.["~rendering-error"]) event.context.nuxt = {
+		"~rendering-error": true,
+		...event.context.nuxt
+	};
+	return requestEvent;
+}
+function resolveEventURL(event) {
+	const url = new URL(`${getRequestProtocol(event, { xForwardedProto: false })}://${getRequestHost(event)}`);
+	const path = encodeEventPath(event.path);
+	const queryIndex = path.indexOf("?");
+	url.pathname = queryIndex === -1 ? path : path.slice(0, queryIndex);
+	url.search = queryIndex === -1 ? "" : path.slice(queryIndex);
+	url.hash = "";
+	return url;
+}
+/**
+* Describe an h3 v1 event in the web-standard shape, rather than adapting it in place:
+* `event.req` and `event.res` already name the node request and response, and that is the
+* shape `useRequestEvent()` and the render hooks must keep seeing.
+*
+* Everything is resolved on access, and the response is backed by the node response rather
+* than a copy of it, so a header the application sets through h3 and a header the renderer
+* sets are the same header.
+*/
+function toWebView(event, resolveURL = () => resolveEventURL(event)) {
+	const node = event.node;
+	let request;
+	let url;
+	const res = {
+		get status() {
+			return node.res.statusCode;
+		},
+		set status(status) {
+			node.res.statusCode = status;
+		},
+		get statusText() {
+			return node.res.statusMessage;
+		},
+		set statusText(statusText) {
+			node.res.statusMessage = statusText;
+		},
+		headers: new NodeResponseHeaders(node.res)
+	};
+	const requestEvent = {
+		context: event.context,
+		res,
+		get req() {
+			return request ??= toWebRequest(event);
+		},
+		get url() {
+			return url ??= resolveURL();
+		},
+		set url(value) {
+			url = value;
+			event._path = node.req.url = value.pathname + value.search;
+		}
+	};
+	requestEvent["~app"] = event;
+	return requestEvent;
+}
+
+// src/runtime/handlers/error.ts
 var error_default = async function errorhandler(error, event, { defaultHandler }) {
-	if (event.handled || isJsonRequest(event)) return;
-	const defaultRes = await defaultHandler(error, event, { json: true });
-	const status = error.status || error.statusCode || 500;
-	if (status === 404 && defaultRes.status === 302) {
+	if (event.handled) return;
+	const isRenderingError = !!(event.context.nuxt?.["~rendering-error"] || getFetchedRequestContext(event)?.["~rendering-error"]);
+	let errorCause;
+	if (isJsonRequest(event)) {
+		return;
+	}
+	const defaultRes = await defaultHandler(error, event, {
+		json: true,
+		silent: false
+	});
+	if ((error.status || error.statusCode || 500) === 404 && defaultRes.status === 302) {
 		setResponseHeaders(event, defaultRes.headers);
+		appendVary(event, "accept, sec-fetch-mode");
 		setResponseStatus(event, defaultRes.status, defaultRes.statusText);
 		return send(event, JSON.stringify(defaultRes.body, null, 2));
 	}
@@ -4361,28 +5030,34 @@ var error_default = async function errorhandler(error, event, { defaultHandler }
 	const url = new URL(errorObject.url);
 	errorObject.url = withoutBase(url.pathname, useRuntimeConfig(event).app.baseURL) + url.search + url.hash;
 	errorObject.message = error.unhandled ? errorObject.message || "Server Error" : error.message || errorObject.message || "Server Error";
-	errorObject.data ||= error.data;
+	if (!error.unhandled) errorObject.data ||= error.data;
 	errorObject.statusText ||= error.statusText || error.statusMessage;
 	delete defaultRes.headers["content-type"];
 	delete defaultRes.headers["content-security-policy"];
 	setResponseHeaders(event, defaultRes.headers);
-	const reqHeaders = getRequestHeaders(event);
-	const res = event.path.startsWith("/__nuxt_error") || !!reqHeaders["x-nuxt-error"] ? null : await useNitroApp().localFetch(withQuery(joinURL(useRuntimeConfig(event).app.baseURL, "/__nuxt_error"), errorObject), {
-		headers: {
-			...reqHeaders,
-			"x-nuxt-error": "true"
-		},
-		redirect: "manual"
+	appendVary(event, "accept, sec-fetch-mode");
+	if (!isRenderingError) event.context.nuxt = {
+		...event.context.nuxt,
+		"~rendering-error": true
+	};
+	const res = isRenderingError ? null : await useNitroApp().localFetch(withQuery(joinURL(useRuntimeConfig(event).app.baseURL, "/__nuxt_error"), {
+		...errorObject,
+		...errorCause !== void 0
+	}), {
+		headers: event.headers,
+		redirect: "manual",
+		context: { nuxt: { "~rendering-error": true } }
 	}).catch(() => null);
 	if (event.handled) return;
 	if (!res) {
-		const { template } = await import('../_/error-500.mjs');
 		setResponseHeader(event, "Content-Type", "text/html;charset=UTF-8");
+		const { template } = await import('../_/error-template.mjs');
 		return send(event, template(errorObject));
 	}
-	const html = await res.text();
+	let html = await res.text();
 	for (const [header, value] of res.headers.entries()) {
-		if (header === "set-cookie") {
+		if (header === ERROR_PAGE_HEADER) continue;
+		if (header === "set-cookie" || header === "x-nitro-prerender") {
 			appendResponseHeader(event, header, value);
 			continue;
 		}
@@ -4391,9 +5066,39 @@ var error_default = async function errorhandler(error, event, { defaultHandler }
 	setResponseStatus(event, res.status && res.status !== 200 ? res.status : defaultRes.status, res.statusText || defaultRes.statusText);
 	return send(event, html);
 };
+/** Set when the app's own error page could not render. */
+const ERROR_PAGE_HEADER = "x-nuxt-error-page";
+/**
+* Add `value`'s tokens to the response `vary` header, keeping any already
+* present. `*` absorbs everything else, since it means the response varies on
+* all headers.
+*/
+function appendVary(event, value) {
+	const incoming = parseVary(value);
+	if (!incoming.length) return;
+	const existing = parseVary(getResponseHeader(event, "vary"));
+	if (existing.includes("*")) return;
+	if (incoming.includes("*")) {
+		setResponseHeader(event, "vary", "*");
+		return;
+	}
+	const merged = existing.slice();
+	for (const token of incoming) if (!merged.includes(token)) merged.push(token);
+	setResponseHeader(event, "vary", merged.join(", "));
+}
+function parseVary(value) {
+	return (Array.isArray(value) ? value : typeof value === "string" ? value.split(",") : []).map((token) => token.trim().toLowerCase()).filter(Boolean);
+}
 
 function defineNitroErrorHandler(handler) {
   return handler;
+}
+function shouldDisableErrorCache(event, statusCode) {
+  if (statusCode === 404) {
+    return true;
+  }
+  const cacheControl = getResponseHeader(event, "cache-control");
+  return !cacheControl || cacheControl === event.context._nitro?.routeRulesCacheControl;
 }
 
 const errorHandler$1 = defineNitroErrorHandler(
@@ -4438,7 +5143,7 @@ function defaultHandler(error, event, opts) {
     "content-security-policy": "script-src 'none'; frame-ancestors 'none';"
   };
   setResponseStatus(event, statusCode, statusMessage);
-  if (statusCode === 404 || !getResponseHeader(event, "cache-control")) {
+  if (shouldDisableErrorCache(event, statusCode)) {
     headers["cache-control"] = "no-cache";
   }
   const body = {
@@ -4474,73 +5179,192 @@ async function errorHandler(error, event) {
   // H3 will handle fallback
 }
 
+const decodeRoutePath = function decodeRoutePath(path) {
+	if (!path.includes("%")) return path;
+	const queryIndex = path.indexOf("?");
+	const pathname = queryIndex === -1 ? path : path.slice(0, queryIndex);
+	try {
+		return queryIndex === -1 ? decodeURI(pathname) : decodeURI(pathname) + path.slice(queryIndex);
+	} catch {
+		return path;
+	}
+};
+const resolveRoutePathDotSegments = function resolveRoutePathDotSegments(path) {
+	const queryIndex = path.indexOf("?");
+	const pathname = queryIndex === -1 ? path : path.slice(0, queryIndex);
+	if (!/(?:^|\/)(?:\.|%2e)/i.test(pathname)) return path;
+	const input = pathname.split("/");
+	const output = [];
+	const root = pathname.startsWith("/") ? 1 : 0;
+	for (const [i, segment] of input.entries()) {
+		const dots = /^(?:\.|%2e)(\.|%2e)?$/i.exec(segment);
+		if (!dots) {
+			output.push(segment);
+			continue;
+		}
+		if (dots[1] && output.length > root) output.pop();
+		if (i === input.length - 1) output.push("");
+	}
+	const resolved = output.join("/");
+	return queryIndex === -1 ? resolved : resolved + path.slice(queryIndex);
+};
+const foldRouteCase = function foldRouteCase(path) {
+	return path.replace(/[A-Z]+|[^\0-\x7F]/g, (char) => {
+		if (char.charCodeAt(0) < 128) return char.toLowerCase();
+		const upper = char.toUpperCase();
+		if (upper.length !== 1 || upper.charCodeAt(0) < 128) return char;
+		const lower = upper.toLowerCase();
+		return lower.length === 1 && lower.toUpperCase() === upper ? lower : upper;
+	});
+};
+const matchAllRouteRules = function matchAllRouteRules(match, path) {
+	const matches = match(path);
+	if (typeof path !== "string") return matches;
+	const collapse = (reading) => reading.replace(/^[^?]*/, (pathname) => pathname.replace(/\/{2,}/g, "/"));
+	const split = path.replace(/^[^?]*/, (pathname) => pathname.replace(/%2f/gi, "/"));
+	for (const reading of /* @__PURE__ */ new Set([
+		collapse(path),
+		split,
+		collapse(split)
+	])) {
+		if (reading === path) continue;
+		for (const rules of match(reading)) if (!matches.includes(rules)) matches.push(rules);
+	}
+	return matches;
+};
+const normalizePath = (path, fold) => {
+  if (typeof path !== 'string') { return path }
+  const decoded = decodeRoutePath(resolveRoutePathDotSegments(path));
+  return fold ? foldRouteCase(decoded) : decoded
+};
+const normalizeRouteRulePath = path => normalizePath(path, true);
+
+// src/runtime/utils/route-rules.ts
+let matcher;
+function getMatcher() {
+	if (!matcher) {
+		const routes = {};
+		for (const [route, rules] of Object.entries(useRuntimeConfig().nitro?.routeRules || {})) routes[normalizeRouteRulePath(route)] = rules;
+		matcher = toRouteMatcher(createRouter$1({ routes }));
+	}
+	return matcher;
+}
+/**
+* Resolve the route rules for a path without the base URL. Keys and path are decoded,
+* and case-folded unless routing is `sensitive`.
+*/
+function matchRouteRules(path) {
+	return defu({}, ...matchAllRouteRules((path) => getMatcher().matchAll(normalizeRouteRulePath(path)), path).reverse());
+}
+const STRIP_BASE_KEYS = {
+	redirect: "_redirectStripBase",
+	proxy: "_proxyStripBase"
+};
+function withRequestStripBases(rules, path, baseURL) {
+	for (const [name, key] of Object.entries(STRIP_BASE_KEYS)) {
+		const options = rules[name];
+		const stripBase = options?.[key];
+		if (typeof stripBase !== "string") continue;
+		const base = baseURL.replace(/\/$/, "") + stripBase;
+		const rest = base.split("/").slice(1).reduce((remaining) => remaining.replace(/^(?:\/|%2f)+(?:(?!%2f)[^/])*/i, ""), path);
+		const prefix = path.slice(0, path.length - rest.length);
+		if (prefix !== stripBase && normalizeRouteRulePath(prefix.replace(/%2f/gi, "/").replace(/\/{2,}/g, "/")) === normalizeRouteRulePath(base)) rules[name] = {
+			...options,
+			[key]: prefix
+		};
+	}
+	return rules;
+}
+/**
+* Resolve the route rules for a request, as {@link matchRouteRules} does for its path. The
+* strip base of a wildcard `redirect` or `proxy` rule is taken from the request path.
+*/
+function resolveRequestRouteRules(event) {
+	const path = event.path.split("?")[0];
+	const baseURL = useRuntimeConfig().app.baseURL;
+	return withRequestStripBases(matchRouteRules(withoutBase(path, baseURL)), path, baseURL);
+}
+/** The route rules for a request, reusing those already resolved for it. */
+function getRouteRules(event) {
+	const context = event.context._nitro ||= {};
+	return context.routeRules ||= resolveRequestRouteRules(event);
+}
+
+// src/runtime/plugins/route-rules.ts
+var route_rules_default = (nitroApp) => {
+	nitroApp.hooks.hook("request", (event) => {
+		event.context._nitro ||= {};
+		event.context._nitro.routeRules = resolveRequestRouteRules(event);
+	});
+};
+
 const plugins = [
-  
+  route_rules_default
 ];
 
 const assets = {
-  "/_nuxt/B4S_x2Zm.js": {
+  "/_nuxt/5km_yYgq.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": "\"263d-sJECD9UX25ABBrnMX8q/S/dNnTw\"",
-    "mtime": "2026-07-28T18:49:08.309Z",
-    "size": 9789,
-    "path": "../public/_nuxt/B4S_x2Zm.js"
+    "etag": "\"3d74-U4TwPCoYuMFNgZjRyMQHyMcrTH0\"",
+    "mtime": "2026-12-16T16:01:51.127Z",
+    "size": 15732,
+    "path": "../public/_nuxt/5km_yYgq.js"
   },
-  "/_nuxt/BDNMzG2s.js": {
+  "/_nuxt/BPsIOg8h.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": "\"54-MasMfSk/A98C3Gn9uIOxtFxkWNw\"",
-    "mtime": "2026-07-28T18:49:08.309Z",
-    "size": 84,
-    "path": "../public/_nuxt/BDNMzG2s.js"
+    "etag": "\"4b22-ANY+MPIrDAn2ylce2cLejhO5ogA\"",
+    "mtime": "2026-12-16T16:01:51.127Z",
+    "size": 19234,
+    "path": "../public/_nuxt/BPsIOg8h.js"
   },
-  "/_nuxt/BJzaV8aY.js": {
+  "/_nuxt/TtAkZy-s.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": "\"d4d-dM6VEfvAdy+XoaXNAbNnxUab+aM\"",
-    "mtime": "2026-07-28T18:49:08.309Z",
-    "size": 3405,
-    "path": "../public/_nuxt/BJzaV8aY.js"
+    "etag": "\"a7a-ix+kcQ7Eqnd5aFjzWW97/yFFey4\"",
+    "mtime": "2026-12-16T16:01:51.127Z",
+    "size": 2682,
+    "path": "../public/_nuxt/TtAkZy-s.js"
   },
-  "/_nuxt/CFWEjNAi.js": {
+  "/_nuxt/Cmj9GLiS.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": "\"30c8f-JJ3bqVFpdPYzFusd5nmSpzu6z7M\"",
-    "mtime": "2026-07-28T18:49:08.309Z",
-    "size": 199823,
-    "path": "../public/_nuxt/CFWEjNAi.js"
+    "etag": "\"2c0b4-8CRa3Ehn0F6F9c2YlwfDkh57Rx4\"",
+    "mtime": "2026-12-16T16:01:51.128Z",
+    "size": 180404,
+    "path": "../public/_nuxt/Cmj9GLiS.js"
   },
-  "/_nuxt/entry.DVj9dvmG.css": {
+  "/_nuxt/entry.B-hVxU1F.css": {
     "type": "text/css; charset=utf-8",
-    "etag": "\"1327-YCvHZ/FvqVvkMmxZ68aPSzfDeqs\"",
-    "mtime": "2026-07-28T18:49:08.309Z",
-    "size": 4903,
-    "path": "../public/_nuxt/entry.DVj9dvmG.css"
+    "etag": "\"1340-FqvdeXDdOBhJHAO7tY4/iFizzLI\"",
+    "mtime": "2026-12-16T16:01:51.128Z",
+    "size": 4928,
+    "path": "../public/_nuxt/entry.B-hVxU1F.css"
   },
-  "/_nuxt/error-404.KYfi549j.css": {
+  "/_nuxt/error-404.CcpuuTtT.css": {
     "type": "text/css; charset=utf-8",
-    "etag": "\"97d-Y6j168JhkL/J4Q8KgGkyPnBA660\"",
-    "mtime": "2026-07-28T18:49:08.309Z",
-    "size": 2429,
-    "path": "../public/_nuxt/error-404.KYfi549j.css"
+    "etag": "\"a8d-M08W7/cWyHLmYIameXLAKJizeUA\"",
+    "mtime": "2026-12-16T16:01:51.128Z",
+    "size": 2701,
+    "path": "../public/_nuxt/error-404.CcpuuTtT.css"
   },
-  "/_nuxt/error-500.B6Cx9BtY.css": {
+  "/_nuxt/error-500.BoPob3l1.css": {
     "type": "text/css; charset=utf-8",
-    "etag": "\"772-e7XgpQjHM4Tcys69xUnGVx9mCSY\"",
-    "mtime": "2026-07-28T18:49:08.309Z",
-    "size": 1906,
-    "path": "../public/_nuxt/error-500.B6Cx9BtY.css"
+    "etag": "\"79f-DucnjyDr2HDv7nqw/fUEZir44/U\"",
+    "mtime": "2026-12-16T16:01:51.128Z",
+    "size": 1951,
+    "path": "../public/_nuxt/error-500.BoPob3l1.css"
   },
   "/_nuxt/builds/latest.json": {
     "type": "application/json",
-    "etag": "\"47-704UrhDNTgiA+oRZLAFWKLvs7YY\"",
-    "mtime": "2026-07-28T18:49:08.301Z",
+    "etag": "\"47-p7yub6FOfPiwAL4Ek+ou78HSnrY\"",
+    "mtime": "2026-12-16T16:01:51.115Z",
     "size": 71,
     "path": "../public/_nuxt/builds/latest.json"
   },
-  "/_nuxt/builds/meta/114f29c5-2da3-4c72-94b4-4a470d3dc856.json": {
+  "/_nuxt/builds/meta/57336680-58d4-4f9f-8bce-427816d3a285.json": {
     "type": "application/json",
-    "etag": "\"58-LP7BGQsRbIhum0TKfrgc2Z6dbgU\"",
-    "mtime": "2026-07-28T18:49:08.293Z",
+    "etag": "\"58-2vbrpYaFT5It1yuzD5ccVS6VVyE\"",
+    "mtime": "2026-12-16T16:01:51.104Z",
     "size": 88,
-    "path": "../public/_nuxt/builds/meta/114f29c5-2da3-4c72-94b4-4a470d3dc856.json"
+    "path": "../public/_nuxt/builds/meta/57336680-58d4-4f9f-8bce-427816d3a285.json"
   }
 };
 
@@ -4666,7 +5490,11 @@ const dirname = function(p) {
 
 function readAsset (id) {
   const serverDir = dirname(fileURLToPath(globalThis._importMeta_.url));
-  return promises.readFile(resolve(serverDir, assets[id].path))
+  // Public dirs might be pruned after the build (uploaded to a CDN, sourcemaps
+  // stripped), so a manifest entry with no file behind it reads as absent, not broken.
+  return promises.readFile(resolve(serverDir, assets[id].path)).catch((error) => {
+    if (error?.code !== 'ENOENT') { throw error }
+  })
 }
 
 const publicAssetBases = {"/_nuxt/builds/meta/":{"maxAge":31536000},"/_nuxt/builds/":{"maxAge":1},"/_nuxt/":{"maxAge":31536000}};
@@ -4687,7 +5515,7 @@ function getAsset (id) {
 
 const METHODS = /* @__PURE__ */ new Set(["HEAD", "GET"]);
 const EncodingMap = { gzip: ".gz", br: ".br" };
-const _87tCLA = eventHandler((event) => {
+const _lVZqZR = eventHandler((event) => {
   if (event.method && !METHODS.has(event.method)) {
     return;
   }
@@ -4748,18 +5576,28 @@ const _87tCLA = eventHandler((event) => {
   if (asset.size > 0 && !getResponseHeader(event, "Content-Length")) {
     setResponseHeader(event, "Content-Length", asset.size);
   }
-  return readAsset(id);
+  const data = readAsset(id);
+  return typeof data?.then === "function" ? data.then(
+    (resolved) => assertAssetData(event, resolved)
+  ) : assertAssetData(event, data);
 });
+function assertAssetData(event, data) {
+  if (data === null || data === void 0) {
+    removeResponseHeader(event, "Cache-Control");
+    throw createError$1({ statusCode: 404 });
+  }
+  return data;
+}
 
 const _SxA8c9 = defineEventHandler(() => {});
 
-const _lazy_jovYrW = () => import('../routes/renderer.mjs').then(function (n) { return n.r; });
+const _lazy_TqRV6Z = () => import('../routes/renderer.mjs').then(function (n) { return n.r; });
 
 const handlers = [
-  { route: '', handler: _87tCLA, lazy: false, middleware: true, method: undefined },
-  { route: '/__nuxt_error', handler: _lazy_jovYrW, lazy: true, middleware: false, method: undefined },
+  { route: '', handler: _lVZqZR, lazy: false, middleware: true, method: undefined },
+  { route: '/__nuxt_error', handler: _lazy_TqRV6Z, lazy: true, middleware: false, method: undefined },
   { route: '/__nuxt_island/**', handler: _SxA8c9, lazy: false, middleware: false, method: undefined },
-  { route: '/**', handler: _lazy_jovYrW, lazy: true, middleware: false, method: undefined }
+  { route: '/**', handler: _lazy_TqRV6Z, lazy: true, middleware: false, method: undefined }
 ];
 
 function createNitroApp() {
@@ -4855,6 +5693,9 @@ function createNitroApp() {
   });
   globalThis.$fetch = $fetch;
   h3App.use(createRouteRulesHandler({ localFetch }));
+  const hasCacheRules = Object.values(config.nitro.routeRules || {}).some(
+    (rule) => rule.cache
+  );
   for (const h of handlers) {
     let handler = h.lazy ? lazyEventHandler(h.handler) : h.handler;
     if (h.middleware || !h.route) {
@@ -4864,14 +5705,8 @@ function createNitroApp() {
       );
       h3App.use(middlewareBase, handler);
     } else {
-      const routeRules = getRouteRulesForPath(
-        h.route.replace(/:\w+|\*\*/g, "_")
-      );
-      if (routeRules.cache) {
-        handler = cachedEventHandler(handler, {
-          group: "nitro/routes",
-          ...routeRules.cache
-        });
+      if (hasCacheRules) {
+        handler = withRouteRulesCache(handler);
       }
       router.use(h.route, handler, h.method);
     }
@@ -4886,6 +5721,32 @@ function createNitroApp() {
     captureError
   };
   return app;
+}
+function withRouteRulesCache(handler) {
+  const cachedHandlers = /* @__PURE__ */ new Map();
+  const _handler = eventHandler((event) => {
+    const cacheRule = getRouteCacheRule(event);
+    if (!cacheRule) {
+      return handler(event);
+    }
+    const key = JSON.stringify(cacheRule);
+    let cachedHandler = cachedHandlers.get(key);
+    if (!cachedHandler) {
+      cachedHandler = cachedEventHandler(handler, {
+        group: "nitro/routes",
+        ...cacheRule
+      });
+      cachedHandlers.set(key, cachedHandler);
+    }
+    return cachedHandler(event);
+  });
+  if (handler.__resolve__) {
+    _handler.__resolve__ = handler.__resolve__;
+  }
+  if (handler.__websocket__) {
+    _handler.__websocket__ = handler.__websocket__;
+  }
+  return _handler;
 }
 function runNitroPlugins(nitroApp2) {
   for (const plugin of plugins) {
@@ -4998,7 +5859,7 @@ function GracefulShutdown(server, opts) {
   function destroy(socket, force = false) {
     if (socket._isIdle && isShuttingDown || force) {
       socket.destroy();
-      if (socket.server instanceof http.Server) {
+      if (socket.server instanceof Bt.Server) {
         delete connections[socket._connectionId];
       } else {
         delete secureConnections[socket._connectionId];
@@ -5192,7 +6053,8 @@ const cert = process.env.NITRO_SSL_CERT;
 const key = process.env.NITRO_SSL_KEY;
 const nitroApp = useNitroApp();
 const server = cert && key ? new Server({ key, cert }, toNodeListener(nitroApp.h3App)) : new Server$1(toNodeListener(nitroApp.h3App));
-const port = destr(process.env.NITRO_PORT || process.env.PORT) || 3e3;
+const _port = destr(process.env.NITRO_PORT || process.env.PORT);
+const port = _port === 0 ? 0 : _port || 3e3;
 const host = process.env.NITRO_HOST || process.env.HOST;
 const path = process.env.NITRO_UNIX_SOCKET;
 const listener = server.listen(path ? { path } : { port, host }, (err) => {
@@ -5214,5 +6076,5 @@ trapUnhandledNodeErrors();
 setupGracefulShutdown(listener, nitroApp);
 const nodeServer = {};
 
-export { $fetch as $, nodeServer as A, destr as a, getRouteRules as b, createError$1 as c, defineRenderHandler as d, encodePath as e, joinURL as f, getQuery as g, getResponseStatusText as h, getResponseStatus as i, joinRelativeURL as j, useNitroApp as k, isEqual as l, stringifyQuery as m, hasProtocol as n, defu as o, parseQuery as p, sanitizeStatusCode as q, relative as r, stringifyParsedURL as s, parseURL as t, useRuntimeConfig as u, decodePath as v, withQuery as w, isScriptProtocol as x, withTrailingSlash as y, withoutTrailingSlash as z };
+export { defineRenderHandler as A, toRequestEvent as B, setResponseHeader as C, nodeServer as D, NUXT_PRERENDER_NO_SSR_ROUTES as N, appId as a, appHead as b, createHead as c, appSpaLoaderTag as d, appSpaLoaderAttrs as e, appRootTag as f, appRootAttrs as g, appTeleportTag as h, appTeleportAttrs as i, NUXT_PAGE_PATTERNS as j, NUXT_NO_SCRIPTS_PATTERNS as k, joinURL as l, getQuery as m, destr as n, appComponentHead as o, NUXT_SSR_STREAMING as p, renderSSRHeadOptions as q, relative as r, useRuntimeConfig as s, joinRelativeURL as t, unheadOptions as u, createError$1 as v, writeEarlyHints as w, toPortableEvent as x, useNitroApp as y, getRouteRules as z };
 //# sourceMappingURL=nitro.mjs.map
