@@ -35,8 +35,26 @@ import type { Color } from '../types'
 
 // ---------- CUSTOM ELEMENT CLASSES
 
+// ---------- HTML ESCAPE HELPER
+// Escapes attribute interpolation before it enters shadow DOM innerHTML so
+// attribute values (title, value, placeholder, type) can never inject markup.
+const escapeHtml = (text: string): string =>
+  text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+
+// ---------- SSR-SAFE BASE CLASS
+// Module-scope `extends HTMLElement` throws during server-side rendering
+// (Node has no HTMLElement). Fall back to an inert base outside the browser
+// so importing this module in SSR bundles (Next.js, Nuxt) stays safe.
+const SSRHTMLElement: typeof HTMLElement =
+  typeof HTMLElement !== 'undefined' ? HTMLElement : (class {} as unknown as typeof HTMLElement) // eslint-disable-line @typescript-eslint/no-extraneous-class
+
 // ---------- CLASS: EVARA BUTTON ELEMENT
-export class EvaraButtonElement extends HTMLElement {
+export class EvaraButtonElement extends SSRHTMLElement {
   // ---------- OBSERVED ATTRIBUTES LIST
   static get observedAttributes() {
     return ['variant', 'size', 'full-width', 'disabled']
@@ -111,7 +129,7 @@ export class EvaraButtonElement extends HTMLElement {
 }
 
 // ---------- CLASS: EVARA CARD ELEMENT
-export class EvaraCardElement extends HTMLElement {
+export class EvaraCardElement extends SSRHTMLElement {
   // ---------- OBSERVED ATTRIBUTES LIST
   static get observedAttributes() {
     return ['variant', 'elevation']
@@ -165,7 +183,7 @@ export class EvaraCardElement extends HTMLElement {
 }
 
 // ---------- CLASS: EVARA BADGE ELEMENT
-export class EvaraBadgeElement extends HTMLElement {
+export class EvaraBadgeElement extends SSRHTMLElement {
   // ---------- OBSERVED ATTRIBUTES LIST
   static get observedAttributes() {
     return ['color', 'size', 'variant']
@@ -232,7 +250,7 @@ export class EvaraBadgeElement extends HTMLElement {
 }
 
 // ---------- CLASS: EVARA ALERT ELEMENT
-export class EvaraAlertElement extends HTMLElement {
+export class EvaraAlertElement extends SSRHTMLElement {
   // ---------- OBSERVED ATTRIBUTES LIST
   static get observedAttributes() {
     return ['variant', 'title']
@@ -290,7 +308,7 @@ export class EvaraAlertElement extends HTMLElement {
         }
       </style>
       <div class="alert" ${controller.getAriaAttributes().role ? `role="${controller.getAriaAttributes().role}"` : ''}>
-        ${title ? `<div class="title">${title}</div>` : ''}
+        ${title ? `<div class="title">${escapeHtml(title)}</div>` : ''}
         <slot></slot>
       </div>
     `
@@ -298,7 +316,7 @@ export class EvaraAlertElement extends HTMLElement {
 }
 
 // ---------- CLASS: EVARA PROGRESS BAR ELEMENT
-export class EvaraProgressBarElement extends HTMLElement {
+export class EvaraProgressBarElement extends SSRHTMLElement {
   // ---------- OBSERVED ATTRIBUTES LIST
   static get observedAttributes() {
     return ['value']
@@ -352,7 +370,7 @@ export class EvaraProgressBarElement extends HTMLElement {
 }
 
 // ---------- CLASS: EVARA SPINNER ELEMENT
-export class EvaraSpinnerElement extends HTMLElement {
+export class EvaraSpinnerElement extends SSRHTMLElement {
   // ---------- OBSERVED ATTRIBUTES LIST
   static get observedAttributes() {
     return ['size']
@@ -403,7 +421,7 @@ export class EvaraSpinnerElement extends HTMLElement {
 }
 
 // ---------- CLASS: EVARA AVATAR ELEMENT
-export class EvaraAvatarElement extends HTMLElement {
+export class EvaraAvatarElement extends SSRHTMLElement {
   // ---------- OBSERVED ATTRIBUTES LIST
   static get observedAttributes() {
     return ['src', 'initials', 'status', 'size']
@@ -468,7 +486,7 @@ export class EvaraAvatarElement extends HTMLElement {
 }
 
 // ---------- CLASS: EVARA INPUT ELEMENT
-export class EvaraInputElement extends HTMLElement {
+export class EvaraInputElement extends SSRHTMLElement {
   // ---------- OBSERVED ATTRIBUTES LIST
   static get observedAttributes() {
     return ['value', 'placeholder', 'disabled', 'type']
@@ -519,13 +537,13 @@ export class EvaraInputElement extends HTMLElement {
         }
         input:focus { border-color: #10b981; box-shadow: 0 0 0 2px rgba(16,185,129,0.2); }
       </style>
-      <input type="${type}" value="${value}" placeholder="${placeholder}" ${disabled ? 'disabled' : ''} ${controller.getAriaAttributes()['aria-invalid'] ? 'aria-invalid="true"' : ''} />
+      <input type="${escapeHtml(type)}" value="${escapeHtml(value)}" placeholder="${escapeHtml(placeholder)}" ${disabled ? 'disabled' : ''} ${controller.getAriaAttributes()['aria-invalid'] ? 'aria-invalid="true"' : ''} />
     `
   }
 }
 
 // ---------- CLASS: EVARA CHECKBOX ELEMENT
-export class EvaraCheckboxElement extends HTMLElement {
+export class EvaraCheckboxElement extends SSRHTMLElement {
   // ---------- OBSERVED ATTRIBUTES LIST
   static get observedAttributes() {
     return ['checked', 'disabled', 'label']
@@ -570,7 +588,7 @@ export class EvaraCheckboxElement extends HTMLElement {
 }
 
 // ---------- CLASS: EVARA SEPARATOR ELEMENT
-export class EvaraSeparatorElement extends HTMLElement {
+export class EvaraSeparatorElement extends SSRHTMLElement {
   // ---------- OBSERVED ATTRIBUTES LIST
   static get observedAttributes() {
     return ['orientation']
@@ -613,7 +631,7 @@ export class EvaraSeparatorElement extends HTMLElement {
 }
 
 // ---------- CLASS: EVARA SKELETON ELEMENT
-export class EvaraSkeletonElement extends HTMLElement {
+export class EvaraSkeletonElement extends SSRHTMLElement {
   // ---------- OBSERVED ATTRIBUTES LIST
   static get observedAttributes() {
     return ['width', 'height']
