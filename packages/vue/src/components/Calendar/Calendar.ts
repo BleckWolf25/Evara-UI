@@ -51,7 +51,9 @@ export const Calendar = defineComponent({
   emits: ['update:modelValue', 'update:value', 'change'],
   setup(props, { emit, attrs }) {
     // ---------- REACTIVE ACTIVE MONTH POINTER
-    const currentMonth = ref(new Date())
+    // Start on the initially selected month when one is provided
+    const initialDate = props.value ?? props.modelValue ?? props.defaultValue
+    const currentMonth = ref(initialDate ? new Date(initialDate) : new Date())
 
     // ---------- GET ACTIVE SELECTED DATE
     const getActiveValue = () => {

@@ -38,8 +38,8 @@ export function useTheme() {
     throw new Error('useTheme must be used within a <ThemeProvider>')
   }
   return {
-    theme: ctx.theme.value,
-    tokens: ctx.tokens.value,
+    theme: ctx.theme,
+    tokens: ctx.tokens,
     setTheme: ctx.setTheme,
     toggleTheme: ctx.toggleTheme,
     setCustomTokens: ctx.setCustomTokens,
@@ -76,6 +76,9 @@ export const ThemeProvider = defineComponent({
       Object.entries(cssVars).forEach(([key, value]) => {
         root.style.setProperty(key, value)
       })
+
+      // Expose current theme as a data attribute for styling and testing
+      root.setAttribute('data-theme', currentTheme.value)
     }
 
     // ---------- SET THEME METHOD

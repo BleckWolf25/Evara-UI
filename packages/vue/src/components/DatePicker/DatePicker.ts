@@ -67,7 +67,11 @@ export const DatePicker = defineComponent({
   setup(props, { emit, attrs }) {
     // ---------- REACTIVE STATE AND REFS
     const isOpen = ref(false)
-    const currentMonth = ref(new Date())
+    // Start on the initially selected month when one is provided
+    const initialDate = props.value ?? props.modelValue ?? props.defaultValue
+    const currentMonth = ref(
+      initialDate instanceof Date ? new Date(initialDate) : new Date()
+    )
     const datePickerRef = ref<HTMLDivElement | null>(null)
     const calendarRef = ref<HTMLDivElement | null>(null)
 

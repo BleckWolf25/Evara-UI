@@ -83,6 +83,9 @@ export function ThemeProvider({
     } else {
       root.classList.remove('dark')
     }
+
+    // Expose current theme as a data attribute for styling and testing
+    root.setAttribute('data-theme', theme)
   }, [theme, activeTokens])
 
   return (

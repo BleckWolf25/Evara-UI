@@ -49,7 +49,11 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
     })
 
     // ---------- MONTH STATE INITIALIZATION
-    const [currentMonth, setCurrentMonth] = useState(new Date())
+    // Start on the initially selected month when one is provided
+    const initialDate = value ?? defaultValue
+    const [currentMonth, setCurrentMonth] = useState(() =>
+      initialDate ? new Date(initialDate) : new Date()
+    )
 
     const isControlled = value !== undefined
 
