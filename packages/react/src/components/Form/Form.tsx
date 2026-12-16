@@ -103,7 +103,7 @@ export function Form<T extends Record<string, unknown>>({
   }
 
   return (
-    <FormContext.Provider value={{ form }}>
+    <FormContext.Provider value={{ form: form as FormController | undefined }}>
       <form onSubmit={handleSubmit} className={`ui-form ${className}`.trim()} aria-label={ariaLabel}>
         {children}
       </form>
@@ -190,7 +190,7 @@ export function FormControl({ children, className = '' }: FormControlProps) {
       id: ariaProps.id,
       'aria-invalid': ariaProps['aria-invalid'] as boolean | 'true' | 'false' | undefined,
       'aria-describedby': ariaProps['aria-describedby'],
-      className: `${childElement.props.className || ''} ${className}`.trim(),
+      className: `${childElement.props.className ?? ''} ${className}`.trim(),
     })
   }
 

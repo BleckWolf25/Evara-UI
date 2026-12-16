@@ -27,16 +27,24 @@ export class FormController<T extends Record<string, unknown> = Record<string, u
   private errors: FormErrors<T> = {}
   private touched: FormTouched<T> = {}
   private isSubmitting = false
-  private validateFn?: FormValidateFn<T> | undefined
-  private onSubmitFn?: ((values: T) => void | Promise<void>) | undefined
+  private validateFn?: FormValidateFn | undefined
+  private onSubmitFn?: ((values: Record<string, unknown>) => void | Promise<void>) | undefined
   private listeners = new Set<() => void>()
 
   // ---------- CONSTRUCTOR
   constructor(options: FormControllerOptions<T>) {
     this.initialValues = { ...options.initialValues }
     this.values = { ...options.initialValues }
-    this.validateFn = options.validate
-    this.onSubmitFn = options.onSubmit
+    // Stored widened to Record<string, unknown> so a FormController<T> stays
+    // assignable to FormController<Record<string, unknown>> (SSR/context typing)
+    const validate = options.validate
+    this.validateFn = validate
+      ? (values) => validate(values as T)
+      : undefined
+    const onSubmit = options.onSubmit
+    this.onSubmitFn = onSubmit
+      ? (values) => onSubmit(values as T)
+      : undefined
   }
 
   // ---------- METHODS

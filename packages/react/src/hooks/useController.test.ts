@@ -32,8 +32,10 @@ import {
 
 describe('useController Hooks', () => {
   it('useController instantiates and memoizes any controller', () => {
+    // Stable props reference: useController memoizes on props identity
+    const props = { open: true }
     const { result, rerender } = renderHook(() =>
-      useController(DialogController, { open: true })
+      useController(DialogController, props)
     )
     const firstInstance = result.current
     expect(firstInstance).toBeInstanceOf(DialogController)

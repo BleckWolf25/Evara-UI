@@ -15,7 +15,7 @@
  */
 
 // ---------- IMPORTS
-import { defineComponent, h, ref, onBeforeUnmount, type VNodeChild } from 'vue'
+import { defineComponent, h, ref, onBeforeUnmount, type VNode, type VNodeChild } from 'vue'
 import { CarouselController } from '@bleckwolf25/core'
 import './Carousel.css'
 
@@ -164,7 +164,7 @@ export const Carousel = defineComponent({
                 transition: 'transform 0.5s ease-in-out',
               },
             },
-            slides.map((slide, index) => h('div', { key: index, class: controller.getSlideClasses() }, slide as any))
+            slides.map((slide, index) => h('div', { key: index, class: controller.getSlideClasses() }, slide as VNode))
           ),
           controller.showArrows() && slideCount > 1
             ? [

@@ -204,7 +204,7 @@ exports[`Calendar Component > Snapshots > matches snapshot 1`] = `
         <button
           aria-label="7/15/2026"
           aria-selected="false"
-          class="ui-calendar__date"
+          class="ui-calendar__date ui-calendar__date--today"
           type="button"
         >
           15
@@ -292,7 +292,7 @@ exports[`Calendar Component > Snapshots > matches snapshot 1`] = `
         <button
           aria-label="7/26/2026"
           aria-selected="false"
-          class="ui-calendar__date ui-calendar__date--today"
+          class="ui-calendar__date"
           type="button"
         >
           26

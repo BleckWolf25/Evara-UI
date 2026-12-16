@@ -91,8 +91,15 @@ describe('Calendar Component', () => {
 
   describe('Snapshots', () => {
     it('matches snapshot', () => {
-      const { container } = render(<Calendar />)
-      expect(container).toMatchSnapshot()
+      // Pin the clock so the default month view is deterministic across runs
+      vi.useFakeTimers()
+      vi.setSystemTime(new Date(2026, 6, 15))
+      try {
+        const { container } = render(<Calendar />)
+        expect(container).toMatchSnapshot()
+      } finally {
+        vi.useRealTimers()
+      }
     })
   })
 })

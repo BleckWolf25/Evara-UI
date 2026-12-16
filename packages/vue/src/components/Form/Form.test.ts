@@ -20,6 +20,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/vue'
 import { describe, it, expect } from 'vitest'
 import { Form, FormField, FormItem, FormLabel, FormControl, FormDescription, FormMessage, useForm } from './Form'
 import { defineComponent, h } from 'vue'
+import type { FormController } from '@bleckwolf25/core'
 
 const TestFormComponent = defineComponent({
   emits: ['submit'],
@@ -35,7 +36,7 @@ const TestFormComponent = defineComponent({
     })
 
     return () =>
-      h(Form, { form }, () => [
+      h(Form, { form: form as unknown as FormController }, () => [
         h(FormField, { name: 'username' }, {
           default: ({ value, onChange, onBlur }: { value: string, onChange: (val: string) => void, onBlur: () => void }) =>
             h(FormItem, null, () => [
