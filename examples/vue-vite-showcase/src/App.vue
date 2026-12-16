@@ -16,7 +16,8 @@
 
 // ---------- IMPORTS
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, defineComponent, h } from 'vue'
+import { useTheme } from '@bleckwolf25/vue'
 import {
   ThemeProvider,
   Form,
@@ -37,6 +38,24 @@ import {
   Input,
   ProgressBar
 } from '@bleckwolf25/vue'
+
+// ---------- THEME TOGGLE (must live inside ThemeProvider subtree)
+const ThemeToggle = defineComponent({
+  name: 'ThemeToggle',
+  setup() {
+    const { theme, toggleTheme } = useTheme()
+    return () =>
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'ui-button ui-button--outline',
+          onClick: toggleTheme,
+        },
+        `Theme: ${theme.value}`
+      )
+  },
+})
 
 const isDialogOpen = ref(false)
 const sliderValue = ref(65)
@@ -69,6 +88,7 @@ const { form } = useForm({
         <p style="color: #6b7280;">
           High-performance, accessible Vue 3 design system components built on headless core controllers.
         </p>
+        <ThemeToggle />
       </header>
 
       <Alert

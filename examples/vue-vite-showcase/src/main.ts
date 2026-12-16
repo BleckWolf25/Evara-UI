@@ -16,7 +16,6 @@
 
 // ---------- IMPORTS
 import { createApp } from 'vue'
-// @ts-expect-error -- Vue component import without type definition
 import App from './App.vue'
 import EvaraUI from '@bleckwolf25/vue'
 import '@bleckwolf25/styles/dist/index.css'

@@ -15,13 +15,14 @@
  */
 
 // ---------- IMPORTS
+import { mount } from 'svelte'
 import '@bleckwolf25/styles/dist/index.css'
 import App from './App.svelte'
 
 const target = document.getElementById('app')
 if (!target) throw new Error('Target element not found')
 
-const app = new App({
+const app = mount(App, {
   target,
 })
 

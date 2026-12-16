@@ -59,7 +59,7 @@ function ThemeToggle() {
     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
       <span>Current Mode: <strong>{theme}</strong></span>
       <Button onClick={toggleTheme} variant="outline" size="sm">
-        Toggle Theme
+        Theme: {theme}
       </Button>
     </div>
   )

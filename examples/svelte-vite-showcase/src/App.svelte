@@ -23,12 +23,16 @@
   const form = useForm<{ username: string; email: string }>({
     initialValues: { username: '', email: '' },
     validate: (values) => {
-      const errors: any = {}
-      if (!values.username) errors.username = 'Username is required'
-      if (!values.email) errors.email = 'Email is required'
+      const errors: Record<string, string> = {}
+      if (!values.username) errors['username'] = 'Username is required'
+      if (!values.email) errors['email'] = 'Email is required'
       return errors
     },
   })
+
+  // Reactive stores for template auto-subscription
+  const formValues = form.values
+  const formErrors = form.errors
 
   let dialogOpen = false
   const btnProps = createButtonProps({ variant: 'primary', size: 'md' })
@@ -41,7 +45,7 @@
   const handleFormSubmit = async () => {
     const valid = await form.validate()
     if (valid) {
-      alert(`Submitted: ${JSON.stringify($form.values)}`)
+      alert(`Submitted: ${JSON.stringify($formValues)}`)
     }
   }
 </script>
@@ -90,11 +94,11 @@
           id="username"
           type="text"
           class="ui-input"
-          value={$form.values.username}
+          value={$formValues.username}
           on:input={(e) => form.setValue('username', e.currentTarget.value)}
         />
-        {#if $form.errors.username}
-          <span style="color: #ef4444; font-size: 0.875rem;">{$form.errors.username}</span>
+        {#if $formErrors.username}
+          <span style="color: #ef4444; font-size: 0.875rem;">{$formErrors.username}</span>
         {/if}
       </div>
 
@@ -104,11 +108,11 @@
           id="email"
           type="email"
           class="ui-input"
-          value={$form.values.email}
+          value={$formValues.email}
           on:input={(e) => form.setValue('email', e.currentTarget.value)}
         />
-        {#if $form.errors.email}
-          <span style="color: #ef4444; font-size: 0.875rem;">{$form.errors.email}</span>
+        {#if $formErrors.email}
+          <span style="color: #ef4444; font-size: 0.875rem;">{$formErrors.email}</span>
         {/if}
       </div>
 
