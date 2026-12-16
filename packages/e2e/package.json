@@ -1,6 +1,6 @@
 {
   "name": "@bleckwolf25/e2e",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "description": "Playwright End-to-End visual and interaction test suite for Evara UI framework showcases",
   "private": true,
   "type": "module",

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package",
   "name": "evara-ui",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "description": "Evara is an open-source, highly scalable UI library and design system. It provides modular, consistent, and testable components with built-in support for performance optimization, SEO, analytics, and backend-driven workflows.",
   "author": {
     "name": "BleckWolf25",
