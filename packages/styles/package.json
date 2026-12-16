@@ -36,5 +36,9 @@
     "dev": "node scripts/build-css.js --watch",
     "lint": "eslint src --no-error-on-unmatched-pattern",
     "lint:fix": "eslint src --fix --no-error-on-unmatched-pattern"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BleckWolf25/Evara-UI.git"
   }
 }

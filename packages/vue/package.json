@@ -53,5 +53,9 @@
   },
   "dependencies": {
     "@bleckwolf25/core": "workspace:*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BleckWolf25/Evara-UI.git"
   }
 }
