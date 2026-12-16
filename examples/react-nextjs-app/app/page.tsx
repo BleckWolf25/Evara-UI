@@ -16,7 +16,7 @@
 // ---------- IMPORTS
 'use client'
 
-import { useState } from 'react'
+import { useState, type ChangeEvent } from 'react'
 import {
   Button,
   Input,
@@ -74,7 +74,7 @@ export default function Home() {
               id="email-input"
               type="email"
               value={email}
-              onChange={(e) => { setEmail(e.target.value) }}
+              onChange={(e: ChangeEvent<HTMLInputElement>) => { setEmail(e.target.value) }}
               placeholder="name@company.com"
               required
             />
